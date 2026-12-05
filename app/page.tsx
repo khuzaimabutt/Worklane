@@ -274,7 +274,7 @@ export default async function HomePage() {
             </div>
 
             {heroGigs.length > 0 && (
-              <div className="relative hidden lg:block h-[560px]" aria-hidden>
+              <div className="relative hidden lg:block h-[620px]" aria-hidden>
                 {heroGigs.map((g, i) => (
                   <div
                     key={g.id}
@@ -282,7 +282,7 @@ export default async function HomePage() {
                       "fan-card absolute w-[50%] rounded-2xl bg-white p-1.5 shadow-card-hover border border-line",
                       i === 0 ? "left-0 top-0 z-10" : "",
                       i === 1 ? "right-0 top-12 z-20" : "",
-                      i === 2 ? "left-[24%] top-[310px] z-30" : "",
+                      i === 2 ? "left-[10%] top-[350px] z-30" : "",
                     ].join(" ")}
                     style={
                       {
