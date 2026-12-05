@@ -7,7 +7,7 @@ import type { User } from "@/types/database.types";
 
 export const metadata: Metadata = {
   title: "Worklane | Find the right freelancer. Get it done.",
-  description: "Browse services from verified professionals. Quality work, transparent pricing, secure payments.",
+  description: "A portfolio demo marketplace: browse sample services with transparent pricing. Payments are simulated.",
 };
 
 async function getCurrentUser(): Promise<User | null> {

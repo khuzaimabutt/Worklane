@@ -40,7 +40,7 @@ export const templates: Record<EmailTemplate, (data: Record<string, string | num
   welcome: (d) =>
     wrapper("Welcome to Worklane! 👋", `
       <p>Hi ${d.userName},</p>
-      <p>Welcome to Worklane — the marketplace where you can find skilled freelancers or start selling your own services.</p>
+      <p>Welcome to Worklane, the demo marketplace where you can find skilled freelancers or start selling your own services.</p>
       <p>Get started by browsing services or activating your seller profile.</p>
       ${btn(String(d.appUrl), "Explore Worklane")}
     `),

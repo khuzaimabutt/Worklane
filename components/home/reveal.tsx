@@ -31,7 +31,11 @@ export function Reveal({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.95) return;
+    // Items in a horizontal scroller (small screens) may never intersect, so never hide them.
+    if (window.innerWidth < 640) return;
     setState("pre");
+    // Safety net: whatever happens, content is never left hidden.
+    const safety = window.setTimeout(() => setState("in"), 2500);
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -42,7 +46,10 @@ export function Reveal({
       { threshold: 0.12 }
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.clearTimeout(safety);
+    };
   }, []);
 
   const Component = Tag as any;

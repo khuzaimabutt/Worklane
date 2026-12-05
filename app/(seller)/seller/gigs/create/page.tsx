@@ -132,7 +132,7 @@ export default function CreateGigPage() {
               <h2 className="font-heading text-lg text-ink">Overview</h2>
               <Field
                 label="Gig title"
-                hint={`${title.length}/80 — start with "I will…"`}
+                hint={`${title.length}/80, start with "I will…"`}
               >
                 <Input
                   value={title}
@@ -150,7 +150,7 @@ export default function CreateGigPage() {
           {step === 2 && (
             <div className="space-y-4">
               <h2 className="font-heading text-lg text-ink">Pricing</h2>
-              <p className="text-sm text-ink-subtle">Three tiers — buyers will see them as Basic / Standard / Premium tabs.</p>
+              <p className="text-sm text-ink-subtle">Three tiers. Buyers will see them as Basic / Standard / Premium tabs.</p>
               {packages.map((pkg, i) => (
                 <div key={pkg.package_type} className="border border-line rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-3">
@@ -203,7 +203,7 @@ export default function CreateGigPage() {
           {step === 3 && (
             <div className="space-y-5">
               <h2 className="font-heading text-lg text-ink">Description</h2>
-              <Field label="Short description" hint={`${shortDesc.length}/150 — shown in cards`}>
+              <Field label="Short description" hint={`${shortDesc.length}/150, shown in cards`}>
                 <Textarea value={shortDesc} onChange={(e) => setShortDesc(e.target.value)} maxLength={150} rows={2} />
               </Field>
               <Field label="Full description" hint="Min 120 characters">

@@ -131,7 +131,7 @@ function CheckoutInner() {
           Back to gig
         </Link>
 
-        <h1 className="font-heading text-2xl sm:text-3xl text-ink mb-1">Secure checkout</h1>
+        <h1 className="font-heading text-2xl sm:text-3xl text-ink mb-1">Demo checkout</h1>
         <p className="text-sm text-ink-subtle mb-8">
           Review your order, then complete payment to release the brief to your seller.
         </p>
@@ -153,7 +153,7 @@ function CheckoutInner() {
               <div className="bg-info/5 border border-info/20 rounded-xl p-4 flex items-start gap-3">
                 <Info className="w-5 h-5 text-info shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-semibold text-ink mb-0.5">Demo mode — no real charge</p>
+                  <p className="font-semibold text-ink mb-0.5">Demo mode: no real charge</p>
                   <p className="text-ink-muted leading-relaxed">
                     Stripe isn&apos;t configured in this environment. Fill in any card details to
                     simulate placing the order.
@@ -174,7 +174,7 @@ function CheckoutInner() {
                 ) : intentLoading ? (
                   <div className="py-10 text-center">
                     <Loader2 className="w-6 h-6 animate-spin mx-auto text-ink-faint" />
-                    <p className="text-sm text-ink-subtle mt-2">Preparing secure payment…</p>
+                    <p className="text-sm text-ink-subtle mt-2">Preparing test payment…</p>
                   </div>
                 ) : intentError ? (
                   <div className="py-8 text-center">
@@ -336,7 +336,7 @@ function DemoCardForm({
       <div className="flex items-start gap-2 mt-5 text-xs text-ink-subtle">
         <ShieldCheck className="w-4 h-4 shrink-0 text-brand-primary-dark mt-0.5" />
         <p>
-          Your payment is held in escrow by Worklane until you approve the delivery.
+          In this demo, the test payment is held in a simulated escrow until you approve the delivery.
           Card details are not saved.
         </p>
       </div>

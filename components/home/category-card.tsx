@@ -27,7 +27,7 @@ export function CategoryCard({
   const [base, float] = cat.thumbs;
   const href = `/category/${cat.slug}`;
 
-  const className = `cat-card group relative isolate flex h-full min-h-[240px] flex-col overflow-hidden rounded-3xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+  const className = `cat-card group relative isolate flex h-full min-h-[200px] sm:min-h-[240px] flex-col overflow-hidden rounded-3xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
     empty ? "bg-brand-primary cat-empty" : "bg-ink"
   } ${featured ? "min-h-[320px] sm:min-h-[400px] lg:min-h-[520px]" : ""}`;
 
@@ -51,7 +51,7 @@ export function CategoryCard({
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/15" />
       )}
 
-      <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:p-6">
+      <div className="flex flex-1 flex-col justify-between gap-6 p-4 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">
             <Icon className="h-5 w-5" />
@@ -62,7 +62,7 @@ export function CategoryCard({
         </div>
 
         <div>
-          <h3 className={`font-heading text-white ${featured ? "text-3xl sm:text-4xl" : "text-2xl"} leading-tight mb-2`}>
+          <h3 className={`font-heading text-white ${featured ? "text-3xl sm:text-4xl" : "text-lg sm:text-2xl"} leading-tight mb-2`}>
             {cat.name}
           </h3>
           <p className="text-sm text-white/80 flex items-center gap-2 flex-wrap">
@@ -88,7 +88,7 @@ export function CategoryCard({
             </p>
           )}
           {!empty && cat.chips.length > 0 && (
-            <ul className="cat-chips mt-4 flex flex-wrap gap-1.5" aria-label="Examples">
+            <ul className="cat-chips mt-4 hidden flex-wrap gap-1.5 sm:flex" aria-label="Examples">
               {cat.chips.map((c) => (
                 <li
                   key={c}

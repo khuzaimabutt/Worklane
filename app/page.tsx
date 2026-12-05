@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { GigArt, gigArtKind } from "@/components/gig/gig-art";
 import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
 import { SellerCard } from "@/components/seller/seller-card";
 import { SearchAutocomplete } from "@/components/search/search-autocomplete";
@@ -55,6 +56,20 @@ function shortenTitle(title: string): string {
     t = t.replace(LEADING_ARTICLES, "");
   }
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}
+
+/** Up to three top gigs with different kinds of service, so the collage shows variety. */
+function pickHeroGigs(gigs: FeaturedGig[]): FeaturedGig[] {
+  const seen = new Set<string>();
+  const out: FeaturedGig[] = [];
+  for (const g of gigs) {
+    const k = gigArtKind(g.title);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(g);
+    if (out.length === 3) break;
+  }
+  return out;
 }
 
 async function loadHomeData() {
@@ -197,20 +212,24 @@ async function loadHomeData() {
 
 export default async function HomePage() {
   const data = await loadHomeData();
-  const heroGigs = data.featuredGigs.filter((g) => g.thumbnail_url).slice(0, 3);
+  const heroGigs = pickHeroGigs(data.featuredGigs);
+  const heroTiles = data.categoryCards.map((c) => {
+    const src = data.categories.find((x: any) => x.id === c.id) as any;
+    return { id: c.id, slug: c.slug, name: c.name, count: c.count, Icon: ICON_MAP[src?.icon_name] || Globe };
+  });
 
   return (
     <>
       <Navbar />
       <main id="main">
         <section className="hero-bg grain border-b border-line overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
-            <div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+            <div className="min-w-0">
               <p className="eyebrow rise mb-5">
                 <span className="w-6 h-px bg-brand-primary" aria-hidden />
                 A marketplace for focused, scoped work
               </p>
-              <h1 className="font-heading text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.5rem] text-ink mb-6 text-balance rise rise-1">
+              <h1 className="font-heading text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem] text-ink mb-6 text-balance rise rise-1">
                 Hire the specialist.{" "}
                 <span className="italic-accent">Skip the guesswork.</span>
               </h1>
@@ -218,53 +237,74 @@ export default async function HomePage() {
                 Fixed-scope services with packages, delivery dates and revisions agreed before you pay.
                 Message the seller, accept an offer and track the order in one place.
               </p>
-              <div className="max-w-xl mb-6 rise rise-3">
+              <div className="max-w-xl mb-8 rise rise-3">
                 <SearchAutocomplete size="lg" placeholder="Try landing page, logo or chatbot" />
               </div>
-              <div className="flex flex-wrap items-center gap-2 rise rise-3">
-                <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-ink-subtle mr-1">Popular</span>
-                {["Web Design", "Logo Design", "Bubble.io", "React Native", "AI Integration"].map((t) => (
-                  <Link
-                    key={t}
-                    href={`/search?q=${encodeURIComponent(t)}`}
-                    className="inline-flex items-center h-8 px-3.5 rounded-full bg-white/80 border border-line-strong text-xs font-medium text-ink-muted hover:border-ink hover:text-ink hover:bg-white transition-colors"
-                  >
-                    {t}
-                  </Link>
-                ))}
+              <div className="rise rise-3">
+                <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-ink-subtle mb-3">Or start with a category</p>
+                {heroTiles.length > 0 ? (
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl">
+                    {heroTiles.map((t) => (
+                      <li key={t.id}>
+                        <Link
+                          href={`/category/${t.slug}`}
+                          className="group flex min-h-[76px] items-center gap-3 rounded-2xl border border-line-strong bg-white/85 px-3.5 py-3 hover:border-brand-primary hover:bg-white hover:shadow-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                        >
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary-50 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                            <t.Icon className="h-5 w-5" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-sm font-semibold leading-tight text-ink">{t.name}</span>
+                            <span className="block text-xs text-ink-subtle mt-0.5">
+                              {t.count === 0 ? "New" : t.count === 1 ? "1 service" : `${t.count} services`}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl" aria-hidden>
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <li key={i} className="h-[76px] rounded-2xl skeleton" />
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
 
             {heroGigs.length > 0 && (
-              <div className="relative hidden sm:block h-[420px] lg:h-[480px]" aria-hidden>
+              <div className="relative hidden lg:block h-[560px]" aria-hidden>
                 {heroGigs.map((g, i) => (
                   <div
                     key={g.id}
                     className={[
-                      "fan-card absolute w-[62%] rounded-2xl bg-white p-1.5 shadow-card-hover border border-line",
-                      i === 0 ? "left-0 top-6 z-10" : "",
-                      i === 1 ? "right-0 top-0 z-20" : "",
-                      i === 2 ? "left-[18%] bottom-0 z-30" : "",
+                      "fan-card absolute w-[50%] rounded-2xl bg-white p-1.5 shadow-card-hover border border-line",
+                      i === 0 ? "left-0 top-0 z-10" : "",
+                      i === 1 ? "right-0 top-12 z-20" : "",
+                      i === 2 ? "left-[24%] top-[310px] z-30" : "",
                     ].join(" ")}
                     style={
                       {
-                        "--r": ["-3deg", "2deg", "1deg"][i],
-                        "--fx": ["-48px", "48px", "0px"][i],
-                        "--fy": ["24px", "-24px", "48px"][i],
+                        "--r": ["-2deg", "2deg", "-1deg"][i],
+                        "--fx": ["-32px", "32px", "0px"][i],
+                        "--fy": ["16px", "-16px", "32px"][i],
                         "--d": `${0.15 + i * 0.14}s`,
                         "--fd": `${i * 1.3}s`,
                       } as React.CSSProperties
                     }
                   >
                     <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-canvas">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={g.thumbnail_url as string} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                      <GigArt title={g.title} />
                     </div>
-                    <div className="flex items-center justify-between gap-3 px-2 py-2.5">
-                      <span className="text-xs font-medium text-ink truncate">{g.seller.full_name}</span>
-                      <span className="font-display text-base text-ink tabular-nums shrink-0">
-                        from ${Math.round(g.starting_price)}
-                      </span>
+                    <div className="px-2 pt-2.5 pb-2">
+                      <p className="text-sm font-semibold text-ink leading-snug line-clamp-2 min-h-[2.5rem]">{shortenTitle(g.title)}</p>
+                      <div className="mt-1.5 flex items-center justify-between gap-3">
+                        <span className="min-w-0 flex-1 truncate text-xs font-medium text-ink-muted">{g.seller.full_name}</span>
+                        <span className="font-display text-base text-ink tabular-nums shrink-0">
+                          from ${Math.round(g.starting_price)}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -275,7 +315,7 @@ export default async function HomePage() {
           <div className="border-t border-line bg-white/60">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 lg:gap-x-10">
-                <Assurance icon={<ShieldCheck className="w-5 h-5" />} label="Funds held until delivery" />
+                <Assurance icon={<ShieldCheck className="w-5 h-5" />} label="Simulated escrow until delivery" />
                 <Assurance icon={<Clock className="w-5 h-5" />} label="Delivery date per package" />
                 <div className="col-span-2 sm:col-span-1">
                   <Assurance icon={<MessageSquare className="w-5 h-5" />} label="Custom offers in chat" />
@@ -289,7 +329,35 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {data.categoryCards.length > 0 && (
+        <section className="py-14 sm:py-20 border-b border-line">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <SectionHead
+              eyebrow="Pricing"
+              title="Transparent fees. No surprises at checkout."
+              sub="What a buyer pays and what a seller keeps on a $100 order. Illustrative figures for this demo: no fee is ever collected."
+            />
+            <div className="space-y-4 sm:space-y-5">
+              <FeeRow
+                label="Buyer pays"
+                blocks={[
+                  { k: "Service", v: "$100.00", tone: "cream" },
+                  { k: "Service fee (5.5%)", v: "+$5.50", tone: "orange" },
+                  { k: "Buyer pays", v: "$105.50", tone: "green" },
+                ]}
+              />
+              <FeeRow
+                label="Seller receives"
+                blocks={[
+                  { k: "Order amount", v: "$100.00", tone: "cream" },
+                  { k: "Commission (20%)", v: "-$20.00", tone: "orange" },
+                  { k: "Seller receives", v: "$80.00", tone: "ink" },
+                ]}
+              />
+            </div>
+          </div>
+        </section>
+
+        {data.categoryCards.length > 0 ? (
           <section className="py-16 sm:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <SectionHead
@@ -309,7 +377,7 @@ export default async function HomePage() {
                 }
                 link={{ href: "/search", label: "Browse all services" }}
               />
-              <ul className="cat-row -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 sm:overflow-visible">
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 {data.categoryCards.map((cat, i) => {
                   const src = data.categories.find((c: any) => c.id === cat.id) as any;
                   const Icon = ICON_MAP[src?.icon_name] || Globe;
@@ -318,9 +386,7 @@ export default async function HomePage() {
                       as="li"
                       key={cat.id}
                       delay={(i % 3) * 70}
-                      className={`w-[82%] max-w-[22rem] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink ${
-                        i === 0 ? "lg:col-span-2 lg:row-span-2" : ""
-                      }`}
+                      className={i === 0 ? "col-span-2 lg:row-span-2" : ""}
                     >
                       <CategoryCard cat={cat} Icon={Icon} featured={i === 0} />
                     </Reveal>
@@ -329,12 +395,26 @@ export default async function HomePage() {
               </ul>
             </div>
           </section>
+        ) : (
+          <section className="py-16 sm:py-24">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <SectionHead eyebrow="Categories" title="Explore by discipline" link={{ href: "/search", label: "Browse all services" }} />
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5" aria-hidden>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <li key={i} className="h-[200px] sm:h-[240px] rounded-3xl skeleton" />
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-ink-muted">
+                Categories are loading. <Link href="/search" className="underline">Browse all services</Link> in the meantime.
+              </p>
+            </div>
+          </section>
         )}
 
         <section className="py-16 sm:py-24 border-t border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHead eyebrow="Most ordered" title="Popular right now" link={{ href: "/search?sort=best_selling", label: "See all" }} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {data.featuredGigs.length === 0
                 ? Array.from({ length: 4 }).map((_, i) => <GigCardSkeleton key={i} />)
                 : data.featuredGigs.map((g) => <GigCard key={g.id} gig={g} />)}
@@ -349,48 +429,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-24 bg-ink text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
-            <div>
-              <p className="eyebrow !text-[#9FD3C1] mb-4">
-                <span className="w-6 h-px bg-[#9FD3C1]" aria-hidden />
-                Pricing
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl !text-white mb-4 text-balance leading-tight">
-                Transparent fees. No surprises at checkout.
-              </h2>
-              <p className="text-white/75 text-base leading-relaxed max-w-md">
-                What a buyer pays and what a seller keeps on a $100 order. The same breakdown appears on every checkout summary.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <FeeCard
-                title="Buyer pays"
-                base="on a $100 order"
-                paid="$105.50"
-                breakdown={[
-                  { label: "Service", amount: "$100.00" },
-                  { label: "Service fee (5.5%)", amount: "$5.50" },
-                ]}
-              />
-              <FeeCard
-                title="Seller receives"
-                base="from the same order"
-                paid="$80.00"
-                breakdown={[
-                  { label: "Order amount", amount: "$100.00" },
-                  { label: "Commission (20%)", amount: "-$20.00" },
-                ]}
-              />
-            </div>
-          </div>
-        </section>
-
         {data.topSellers.length > 0 && (
           <section className="py-16 sm:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <SectionHead eyebrow="Sellers" title="Highest rated sellers" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 {data.topSellers.map((s) => (
                   <SellerCard
                     key={s.username}
@@ -422,10 +465,10 @@ export default async function HomePage() {
                   Start selling
                 </p>
                 <h2 className="font-heading text-3xl sm:text-5xl !text-white text-balance leading-[1.05] mb-4">
-                  Package your skills. <span className="italic">Get paid on delivery.</span>
+                  Package your skills. <span className="italic">Sell on your terms.</span>
                 </h2>
                 <p className="text-white/80 text-base sm:text-lg max-w-xl text-pretty">
-                  Publish a gig with three tiers, answer buyers in chat, send custom offers and withdraw cleared earnings. No upfront cost.
+                  Publish a gig with three tiers, answer buyers in chat, send custom offers and track simulated earnings. Payouts are simulated in this demo.
                 </p>
               </div>
               <Link
@@ -446,7 +489,7 @@ export default async function HomePage() {
 const STEPS = [
   { icon: <SearchIcon className="w-4 h-4" aria-hidden />, t: "Pick a package", d: "Compare Basic, Standard and Premium side by side. Scope, revisions and delivery are fixed up front." },
   { icon: <MessageSquare className="w-4 h-4" aria-hidden />, t: "Agree the details", d: "Message the seller or accept a custom offer. Share requirements once the order starts." },
-  { icon: <ShieldCheck className="w-4 h-4" aria-hidden />, t: "Pay into escrow", d: "Payment is held by the platform and released only when you accept the delivery." },
+  { icon: <ShieldCheck className="w-4 h-4" aria-hidden />, t: "Pay into escrow", d: "A test payment is held in a simulated escrow and released only when you accept the delivery." },
   { icon: <PackageCheck className="w-4 h-4" aria-hidden />, t: "Review and approve", d: "Request a revision or approve the work. Leave a review, and add a tip if you like." },
 ];
 
@@ -493,17 +536,22 @@ function Assurance({ icon, label }: { icon: React.ReactNode; label: string }) {
   );
 }
 
-function FeeCard({ title, base, paid, breakdown }: { title: string; base: string; paid: string; breakdown: { label: string; amount: string }[] }) {
+const TONES: Record<string, string> = {
+  cream: 'bg-white text-ink border border-line-strong',
+  orange: 'bg-brand-accent text-white',
+  green: 'bg-brand-primary text-white',
+  ink: 'bg-ink text-white',
+};
+
+function FeeRow({ label, blocks }: { label: string; blocks: { k: string; v: string; tone: string }[] }) {
   return (
-    <div className="rounded-2xl bg-white/[0.06] ring-1 ring-white/15 p-6">
-      <p className="text-sm font-semibold text-white">{title}</p>
-      <p className="text-xs text-white/70 mb-4">{base}</p>
-      <p className="font-display text-5xl text-white mb-6 tabular-nums">{paid}</p>
-      <div className="space-y-2 text-sm pt-4 border-t border-white/15">
-        {breakdown.map((b) => (
-          <div key={b.label} className="flex justify-between gap-3">
-            <span className="text-white/75">{b.label}</span>
-            <span className="tabular-nums font-semibold text-white">{b.amount}</span>
+    <div>
+      <p className="text-sm font-semibold text-ink mb-2.5">{label}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
+        {blocks.map((b) => (
+          <div key={b.k} className={`rounded-2xl p-5 sm:p-6 ${TONES[b.tone]}`}>
+            <p className="font-display text-5xl sm:text-6xl leading-none tabular-nums">{b.v}</p>
+            <p className="mt-3 text-sm font-medium opacity-90">{b.k}</p>
           </div>
         ))}
       </div>

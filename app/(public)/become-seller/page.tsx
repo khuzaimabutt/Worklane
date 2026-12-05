@@ -168,7 +168,7 @@ export default function BecomeSellerPage() {
           {step === 2 && (
             <>
               <h2 className="font-heading text-lg text-ink mb-1.5">Background</h2>
-              <p className="text-sm text-ink-subtle mb-6">Optional — fill these in later from settings.</p>
+              <p className="text-sm text-ink-subtle mb-6">Optional. Fill these in later from settings.</p>
               <p className="text-sm text-ink-muted leading-relaxed mb-6 p-4 bg-canvas-subtle border border-line rounded-lg">
                 Education, certifications, portfolio items, and social links can all be added from your
                 seller dashboard once your account is active.
@@ -201,12 +201,12 @@ export default function BecomeSellerPage() {
           {step === 3 && (
             <>
               <h2 className="font-heading text-lg text-ink mb-1.5">Connect your bank</h2>
-              <p className="text-sm text-ink-subtle mb-4">Required to receive payouts. Your details are encrypted.</p>
+              <p className="text-sm text-ink-subtle mb-4">Required to receive simulated payouts. Do not enter real bank details.</p>
               <div className="flex items-start gap-2 text-sm bg-info/5 border border-info/20 rounded-lg p-3 mb-6">
                 <Sparkles className="w-4 h-4 text-info shrink-0 mt-0.5" />
                 <p className="text-ink-muted leading-relaxed">
                   <strong className="text-ink">Demo mode:</strong> portfolio project. No real bank
-                  connection — these fields are stored as mock values only.
+                  connection. These fields are stored as mock values only.
                 </p>
               </div>
               <div className="space-y-5">

@@ -59,7 +59,7 @@ export default async function SellerEarningsPage() {
           <div className="flex items-start justify-between mb-4 gap-3 flex-wrap">
             <div>
               <h2 className="font-heading text-lg text-ink">Withdraw funds</h2>
-              <p className="text-sm text-ink-subtle mt-1">Move your available balance to your bank account.</p>
+              <p className="text-sm text-ink-subtle mt-1">Payouts are simulated in this demo. No real money is sent.</p>
             </div>
             <button
               disabled={!bankConnected || profile.balance_available <= 0}
@@ -78,7 +78,7 @@ export default async function SellerEarningsPage() {
                 <p className="text-xs text-ink-subtle">Account ending in {profile.mock_account_last4}</p>
               </div>
             ) : (
-              <p className="text-sm text-ink-subtle">No bank account connected — link one to enable withdrawals.</p>
+              <p className="text-sm text-ink-subtle">No demo bank connected. Link one to enable simulated withdrawals.</p>
             )}
           </div>
         </section>

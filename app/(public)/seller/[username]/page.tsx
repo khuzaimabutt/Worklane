@@ -129,7 +129,7 @@ export default async function SellerProfilePage({ params }: { params: { username
                   <p className="text-sm text-ink-subtle">No active gigs yet.</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
                   {gigs.map((g) => {
                     const card: GigCardData = {
                       id: g.id,
@@ -154,7 +154,7 @@ export default async function SellerProfilePage({ params }: { params: { username
 
             <TabsContent value="portfolio">
               {profile.portfolio_items && (profile.portfolio_items as any[]).length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                   {(profile.portfolio_items as any[]).map((p, i) => (
                     <div key={i} className="bg-white border border-line rounded-xl overflow-hidden">
                       <div className="aspect-[5/3] bg-canvas-subtle">

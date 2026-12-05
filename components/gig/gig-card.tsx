@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
+import { GigThumb } from "./gig-thumb";
 import { Heart, Star } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -86,19 +86,12 @@ export function GigCard({
       )}
     >
       <div className="relative aspect-[4/3] bg-canvas overflow-hidden m-1.5 mb-0 rounded-xl">
-        {gig.thumbnail_url ? (
-          <Image
-            src={gig.thumbnail_url}
-            alt=""
-            fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center font-display italic text-2xl text-ink-faint">
-            Worklane
-          </div>
-        )}
+        <GigThumb
+          src={gig.thumbnail_url}
+          title={gig.title}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 50vw"
+        />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <button
           onClick={toggleFavorite}
@@ -117,7 +110,7 @@ export function GigCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-4 pt-3.5 pb-4">
+      <div className="flex flex-1 flex-col px-3 pt-3 pb-3.5 sm:px-4 sm:pt-3.5 sm:pb-4">
         <div className="gig-lift flex items-center gap-2 mb-2">
           <Avatar className="w-6 h-6 shrink-0 ring-1 ring-line">
             {gig.seller.avatar_url && <AvatarImage src={gig.seller.avatar_url} alt="" />}
@@ -139,12 +132,12 @@ export function GigCard({
           )}
         </div>
 
-        <p className="text-[15px] text-ink font-medium leading-snug line-clamp-2 mb-4 min-h-[2.6rem] decoration-brand-primary/40 underline-offset-2 group-hover:underline">
+        <p className="text-sm sm:text-[15px] text-ink font-medium leading-snug line-clamp-2 mb-3 sm:mb-4 min-h-[2.6rem] decoration-brand-primary/40 underline-offset-2 group-hover:underline">
           {gig.title}
         </p>
 
         <div className="gig-lift mt-auto flex items-baseline justify-between">
-          <span className="text-2xs text-ink-subtle uppercase tracking-[0.12em] font-semibold">Starting at</span>
+          <span className="text-2xs text-ink-subtle uppercase tracking-[0.12em] font-semibold"><span className="hidden sm:inline">Starting at</span><span className="sm:hidden">From</span></span>
           <span className="font-display text-xl text-ink tabular-nums">
             {formatMoney(gig.starting_price)}
           </span>

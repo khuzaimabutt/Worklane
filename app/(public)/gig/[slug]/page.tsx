@@ -178,7 +178,7 @@ export default async function GigDetailPage({ params }: { params: { slug: string
               <div className="bg-white border border-line rounded-xl p-4 grid grid-cols-3 gap-2">
                 <TrustBadge icon={<Clock className="w-4 h-4" />} label="On-time delivery" />
                 <TrustBadge icon={<RotateCcw className="w-4 h-4" />} label="Free revisions" />
-                <TrustBadge icon={<ShieldCheck className="w-4 h-4" />} label="Escrow protected" />
+                <TrustBadge icon={<ShieldCheck className="w-4 h-4" />} label="Simulated escrow" />
               </div>
 
               <div className="flex gap-2">

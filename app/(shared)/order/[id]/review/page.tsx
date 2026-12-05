@@ -64,7 +64,7 @@ export default function ReviewPage({ params }: { params: Promise<{ id: string }>
             <h1 className="font-heading text-xl text-ink">Leave a review</h1>
           </div>
           <p className="text-sm text-ink-muted leading-relaxed mb-6">
-            Your review is public and permanent. Be specific — buyers and sellers both rely on
+            Your review is public and permanent. Be specific. Buyers and sellers both rely on
             real feedback.
           </p>
 
