@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { withPublicData } from "@/lib/offline/public-data";
 
 export async function GET() {
-  const sb = createClient();
-  const { data } = await sb.from("categories").select("*").order("sort_order");
+  const { data: { data } } = await withPublicData(async (sb) => await sb.from("categories").select("*").order("sort_order"));
   return NextResponse.json({ categories: data ?? [] });
 }

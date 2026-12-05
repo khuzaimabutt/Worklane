@@ -20,7 +20,8 @@ import { GigArt, gigArtKind } from "@/components/gig/gig-art";
 import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
 import { SellerCard } from "@/components/seller/seller-card";
 import { SearchAutocomplete } from "@/components/search/search-autocomplete";
-import { createClient } from "@/lib/supabase/server";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 import { CategoryCard, type CategoryCardData } from "@/components/home/category-card";
 import { Reveal } from "@/components/home/reveal";
 import { CountUp } from "@/components/home/count-up";
@@ -72,9 +73,8 @@ function pickHeroGigs(gigs: FeaturedGig[]): FeaturedGig[] {
   return out;
 }
 
-async function loadHomeData() {
+async function loadHomeData(sb: PublicClient) {
   try {
-    const sb = createClient();
     const [{ data: parentCategories }, { count: activeGigs }, { count: verifiedSellers }] = await Promise.all([
       sb.from("categories").select("*").is("parent_id", null).order("sort_order"),
       sb.from("gigs").select("id", { count: "exact", head: true }).eq("status", "active"),
@@ -211,7 +211,7 @@ async function loadHomeData() {
 }
 
 export default async function HomePage() {
-  const data = await loadHomeData();
+  const { data, offline } = await withPublicData(loadHomeData);
   const heroGigs = pickHeroGigs(data.featuredGigs);
   const heroTiles = data.categoryCards.map((c) => {
     const src = data.categories.find((x: any) => x.id === c.id) as any;
@@ -221,6 +221,7 @@ export default async function HomePage() {
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main id="main">
         <section className="hero-bg grain border-b border-line overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">

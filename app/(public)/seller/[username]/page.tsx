@@ -8,15 +8,15 @@ import { RatingStars } from "@/components/ui/rating-stars";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { GigCard, type GigCardData } from "@/components/gig/gig-card";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/server";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 import { initials, isOnline, countryFlag, formatDate } from "@/lib/utils/format";
 
 export const revalidate = 120;
 
-export default async function SellerProfilePage({ params }: { params: { username: string } }) {
-  const sb = createClient();
-  const { data: user } = await sb.from("users").select("*").eq("username", params.username).single();
-  if (!user || !user.is_seller) notFound();
+async function loadSeller(sb: PublicClient, username: string) {
+  const { data: user } = await sb.from("users").select("*").eq("username", username).single();
+  if (!user || !user.is_seller) return null;
 
   const [{ data: profile }, { data: gigs }, { data: reviews }] = await Promise.all([
     sb.from("seller_profiles").select("*").eq("user_id", user.id).single(),
@@ -24,7 +24,14 @@ export default async function SellerProfilePage({ params }: { params: { username
     sb.from("reviews").select("*").eq("seller_id", user.id).order("created_at", { ascending: false }).limit(10),
   ]);
 
-  if (!profile) notFound();
+  if (!profile) return null;
+  return { user, profile, gigs, reviews };
+}
+
+export default async function SellerProfilePage({ params }: { params: { username: string } }) {
+  const { data, offline } = await withPublicData((sb) => loadSeller(sb, params.username));
+  if (!data) notFound();
+  const { user, profile, gigs, reviews } = data;
 
   const memberSince = new Date(user.created_at).getFullYear();
   const isVerified = (profile as any).is_verified ?? false;
@@ -32,6 +39,7 @@ export default async function SellerProfilePage({ params }: { params: { username
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main className="bg-canvas min-h-screen">
         <div className="relative h-48 sm:h-56 bg-gradient-to-br from-brand-primary via-brand-primary-dark to-[#064E50] overflow-hidden">
           <div className="absolute inset-0 opacity-30" style={{
@@ -44,7 +52,7 @@ export default async function SellerProfilePage({ params }: { params: { username
           <div className="bg-white border border-line rounded-2xl overflow-hidden">
             <div className="p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row gap-6 items-start">
-                <Avatar className="w-28 h-28 sm:w-32 sm:h-32 border-4 border-white -mt-20 sm:-mt-24 shadow-card-hover shrink-0 bg-canvas-subtle">
+                <Avatar className={`w-28 h-28 sm:w-32 sm:h-32 border-4 border-white shadow-card-hover shrink-0 bg-canvas-subtle ${offline ? "" : "-mt-20 sm:-mt-24"}`}>
                   {user.avatar_url && <AvatarImage src={user.avatar_url} />}
                   <AvatarFallback className="text-3xl bg-canvas-subtle text-ink-muted">
                     {initials(user.full_name)}

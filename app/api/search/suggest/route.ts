@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { withPublicData } from "@/lib/offline/public-data";
 
 export const revalidate = 30;
 
@@ -9,10 +9,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ categories: [], gigs: [] });
   }
 
-  const sb = createClient();
   const pattern = `%${q}%`;
 
-  const [{ data: categories }, { data: gigs }] = await Promise.all([
+  const { data: [{ data: categories }, { data: gigs }] } = await withPublicData((sb) => Promise.all([
     sb
       .from("categories")
       .select("id, slug, name, gig_count")
@@ -25,7 +24,7 @@ export async function GET(request: NextRequest) {
       .ilike("title", pattern)
       .order("total_orders", { ascending: false })
       .limit(5),
-  ]);
+  ]));
 
   return NextResponse.json({
     categories: categories ?? [],

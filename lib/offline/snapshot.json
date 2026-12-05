@@ -1,0 +1,1618 @@
+{
+ "categories": [
+  {
+   "id": "11111111-1111-1111-1111-111111111111",
+   "name": "Web Development",
+   "slug": "web-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 1,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "abb47f45-4178-4288-8518-e3cc7aebe25f",
+   "name": "Frontend Development",
+   "slug": "frontend-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 1,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "d2031a9d-5774-406c-bb5b-7ae82d2c0c3a",
+   "name": "iOS Development",
+   "slug": "ios-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "22222222-2222-2222-2222-222222222222",
+   "sort_order": 1,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "8a39bfbd-a91b-4b01-beee-f475ec901c41",
+   "name": "Logo Design",
+   "slug": "logo-design",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "33333333-3333-3333-3333-333333333333",
+   "sort_order": 1,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "6a26e74f-6653-412c-9b9d-a6f58ec3441c",
+   "name": "AI Integration",
+   "slug": "ai-integration",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "44444444-4444-4444-4444-444444444444",
+   "sort_order": 1,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "b0f92016-b117-4605-abf8-f417abae61d1",
+   "name": "Android Development",
+   "slug": "android-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "22222222-2222-2222-2222-222222222222",
+   "sort_order": 2,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "ce6aa7f3-ae56-4176-a8b9-0c7ad2d35e83",
+   "name": "Chatbot Development",
+   "slug": "chatbot-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "44444444-4444-4444-4444-444444444444",
+   "sort_order": 2,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "e5f6eb3e-e84c-4d82-aca8-eaf8c0c1b3f1",
+   "name": "UI/UX Design",
+   "slug": "ui-ux-design",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "33333333-3333-3333-3333-333333333333",
+   "sort_order": 2,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "22222222-2222-2222-2222-222222222222",
+   "name": "Mobile Development",
+   "slug": "mobile-development",
+   "description": null,
+   "icon_name": "Smartphone",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 2,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "117be41a-bb59-48fb-b21f-b3560845f7e0",
+   "name": "Backend Development",
+   "slug": "backend-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 2,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "33333333-3333-3333-3333-333333333333",
+   "name": "Design & Creative",
+   "slug": "design-creative",
+   "description": null,
+   "icon_name": "Palette",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 3,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "e665be2f-5871-42b6-88b4-f88e403f4115",
+   "name": "Full Stack Development",
+   "slug": "full-stack-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 3,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "dc276395-7383-406b-b924-d642598b3625",
+   "name": "Graphic Design",
+   "slug": "graphic-design",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "33333333-3333-3333-3333-333333333333",
+   "sort_order": 3,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "51fc56c6-959d-490f-8603-3e33f23644a7",
+   "name": "React Native",
+   "slug": "react-native",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "22222222-2222-2222-2222-222222222222",
+   "sort_order": 3,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "c2535524-acf0-4419-b2ed-984ca83d5989",
+   "name": "Workflow Automation",
+   "slug": "workflow-automation",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "44444444-4444-4444-4444-444444444444",
+   "sort_order": 3,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "8abfb849-55b5-48cf-a67e-cd26279d4846",
+   "name": "Video Editing",
+   "slug": "video-editing",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "33333333-3333-3333-3333-333333333333",
+   "sort_order": 4,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "8f715f1f-dc6a-42a5-b5ed-c3f67707847f",
+   "name": "Flutter",
+   "slug": "flutter",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "22222222-2222-2222-2222-222222222222",
+   "sort_order": 4,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "b21164d2-17ae-4603-8f5d-76832e64ac18",
+   "name": "WordPress & CMS",
+   "slug": "wordpress-cms",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 4,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "44444444-4444-4444-4444-444444444444",
+   "name": "AI & Automation",
+   "slug": "ai-automation",
+   "description": null,
+   "icon_name": "Bot",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 4,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "bfab5f6e-5bda-4c7e-a7ae-e90b197ac001",
+   "name": "Prompt Engineering",
+   "slug": "prompt-engineering",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "44444444-4444-4444-4444-444444444444",
+   "sort_order": 4,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "55555555-5555-5555-5555-555555555555",
+   "name": "Digital Marketing",
+   "slug": "digital-marketing",
+   "description": null,
+   "icon_name": "TrendingUp",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 5,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "cde02740-9bca-49d6-a87d-35dd53b1d33e",
+   "name": "No-Code Development",
+   "slug": "no-code-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 5,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "4f7888d4-da17-426f-ac0e-d6e2ce825c4c",
+   "name": "App UI Design",
+   "slug": "app-ui-design",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "22222222-2222-2222-2222-222222222222",
+   "sort_order": 5,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "e1adb821-8cc9-4082-ad6d-b23fc0de6d19",
+   "name": "Brand Identity",
+   "slug": "brand-identity",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "33333333-3333-3333-3333-333333333333",
+   "sort_order": 5,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "b4bac039-bdb0-4b10-9b9e-da2d4940bc88",
+   "name": "E-commerce Development",
+   "slug": "ecommerce-development",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 6,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "66666666-6666-6666-6666-666666666666",
+   "name": "Business Support",
+   "slug": "business-support",
+   "description": null,
+   "icon_name": "Briefcase",
+   "image_url": null,
+   "parent_id": null,
+   "sort_order": 6,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  },
+  {
+   "id": "eb02f813-3e3d-4ec8-be49-71cfdc03e7e2",
+   "name": "Landing Pages",
+   "slug": "landing-pages",
+   "description": null,
+   "icon_name": "Globe",
+   "image_url": null,
+   "parent_id": "11111111-1111-1111-1111-111111111111",
+   "sort_order": 7,
+   "is_active": true,
+   "gig_count": 0,
+   "created_at": "2026-10-11T07:28:30.726729+00:00"
+  }
+ ],
+ "gigs": [
+  {
+   "id": "c6f3fcac-6081-406f-b690-d93486657f7c",
+   "seller_id": "92bc6d53-c41e-4f63-8ffc-fd0800f6c421",
+   "category_id": "11111111-1111-1111-1111-111111111111",
+   "title": "I will build your Bubble.io MVP in 14 days",
+   "slug": "i-will-build-your-bubbleio-mvp-in-14-days-29gg",
+   "description": "<p>I will build your Bubble.io MVP in 14 days. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will build your Bubble.io MVP in 14 days",
+   "tags": [
+    "will",
+    "build",
+    "your",
+    "Bubble.io",
+    "days"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 96,
+   "total_reviews": 62,
+   "average_rating": 4.63,
+   "created_at": "2026-10-11T07:31:49.50781+00:00"
+  },
+  {
+   "id": "7f190992-6214-4367-bd07-1e8c509ebeab",
+   "seller_id": "7605209f-55f6-4647-9579-e778a606deb6",
+   "category_id": "11111111-1111-1111-1111-111111111111",
+   "title": "I will build a professional Bubble.io web app or MVP",
+   "slug": "i-will-build-a-professional-bubbleio-web-app-or-mvp-i5hg",
+   "description": "<p>I will build a professional Bubble.io web app or MVP. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will build a professional Bubble.io web app or MVP",
+   "tags": [
+    "will",
+    "build",
+    "professional",
+    "Bubble.io"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 76,
+   "total_reviews": 32,
+   "average_rating": 4.97,
+   "created_at": "2026-10-11T07:31:39.882984+00:00"
+  },
+  {
+   "id": "7a3fd022-2c01-4dfa-bad9-6ca8c52fe231",
+   "seller_id": "7605209f-55f6-4647-9579-e778a606deb6",
+   "category_id": "11111111-1111-1111-1111-111111111111",
+   "title": "I will create a full-stack Next.js web application",
+   "slug": "i-will-create-a-full-stack-nextjs-web-application-m6u0",
+   "description": "<p>I will create a full-stack Next.js web application. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will create a full-stack Next.js web application",
+   "tags": [
+    "will",
+    "create",
+    "full-stack",
+    "Next.js",
+    "application"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 70,
+   "total_reviews": 69,
+   "average_rating": 4.66,
+   "created_at": "2026-10-11T07:31:41.092609+00:00"
+  },
+  {
+   "id": "4d293e55-69fa-488d-86e2-39a6c3fa4fa6",
+   "seller_id": "92bc6d53-c41e-4f63-8ffc-fd0800f6c421",
+   "category_id": "11111111-1111-1111-1111-111111111111",
+   "title": "I will design and build a Webflow website",
+   "slug": "i-will-design-and-build-a-webflow-website-fv1f",
+   "description": "<p>I will design and build a Webflow website. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will design and build a Webflow website",
+   "tags": [
+    "will",
+    "design",
+    "build",
+    "Webflow",
+    "website"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 68,
+   "total_reviews": 6,
+   "average_rating": 4.78,
+   "created_at": "2026-10-11T07:31:50.904279+00:00"
+  },
+  {
+   "id": "b7c4a9ee-6c53-4497-97af-e406db1243fb",
+   "seller_id": "aa1a3937-e8ec-45cb-a4d9-77a4c6b26e91",
+   "category_id": "33333333-3333-3333-3333-333333333333",
+   "title": "I will create a stunning logo and brand identity",
+   "slug": "i-will-create-a-stunning-logo-and-brand-identity-bf84",
+   "description": "<p>I will create a stunning logo and brand identity. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will create a stunning logo and brand identity",
+   "tags": [
+    "will",
+    "create",
+    "stunning",
+    "logo",
+    "brand"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 65,
+   "total_reviews": 6,
+   "average_rating": 4.99,
+   "created_at": "2026-10-11T07:31:46.181615+00:00"
+  },
+  {
+   "id": "2f7d632a-6c33-447e-ab46-7c228f3ca848",
+   "seller_id": "7e1d31d2-cb4e-434e-a446-bf0d0221da9d",
+   "category_id": "44444444-4444-4444-4444-444444444444",
+   "title": "I will integrate OpenAI ChatGPT into your application",
+   "slug": "i-will-integrate-openai-chatgpt-into-your-application-862z",
+   "description": "<p>I will integrate OpenAI ChatGPT into your application. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will integrate OpenAI ChatGPT into your application",
+   "tags": [
+    "will",
+    "integrate",
+    "OpenAI",
+    "ChatGPT",
+    "into"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 61,
+   "total_reviews": 36,
+   "average_rating": 4.59,
+   "created_at": "2026-10-11T07:31:47.264164+00:00"
+  },
+  {
+   "id": "67bb4cd7-ed9d-4646-8aef-59ed30a63397",
+   "seller_id": "7e1d31d2-cb4e-434e-a446-bf0d0221da9d",
+   "category_id": "44444444-4444-4444-4444-444444444444",
+   "title": "I will build a custom AI chatbot for your business",
+   "slug": "i-will-build-a-custom-ai-chatbot-for-your-business-8z8p",
+   "description": "<p>I will build a custom AI chatbot for your business. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will build a custom AI chatbot for your business",
+   "tags": [
+    "will",
+    "build",
+    "custom",
+    "chatbot",
+    "your"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 39,
+   "total_reviews": 53,
+   "average_rating": 4.56,
+   "created_at": "2026-10-11T07:31:48.421151+00:00"
+  },
+  {
+   "id": "3fd9f9f7-a766-4f51-ac05-bacdd1415366",
+   "seller_id": "aa1a3937-e8ec-45cb-a4d9-77a4c6b26e91",
+   "category_id": "33333333-3333-3333-3333-333333333333",
+   "title": "I will design a modern UI/UX for your web or mobile app",
+   "slug": "i-will-design-a-modern-uiux-for-your-web-or-mobile-app-0n2u",
+   "description": "<p>I will design a modern UI/UX for your web or mobile app. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will design a modern UI/UX for your web or mobile app",
+   "tags": [
+    "will",
+    "design",
+    "modern",
+    "UI/UX",
+    "your"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 31,
+   "total_reviews": 40,
+   "average_rating": 4.81,
+   "created_at": "2026-10-11T07:31:45.008295+00:00"
+  },
+  {
+   "id": "2d1eb41a-6d7c-49af-80fe-35607c1cbff3",
+   "seller_id": "053b6317-8d1b-4cfd-b6f6-4b33bcdf17a9",
+   "category_id": "22222222-2222-2222-2222-222222222222",
+   "title": "I will build a Flutter cross-platform mobile app",
+   "slug": "i-will-build-a-flutter-cross-platform-mobile-app-abod",
+   "description": "<p>I will build a Flutter cross-platform mobile app. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will build a Flutter cross-platform mobile app",
+   "tags": [
+    "will",
+    "build",
+    "Flutter",
+    "cross-platform",
+    "mobile"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1611078489935-0cb964de46d6?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 12,
+   "total_reviews": 60,
+   "average_rating": 4.54,
+   "created_at": "2026-10-11T07:31:43.895082+00:00"
+  },
+  {
+   "id": "a2189944-3927-41a2-b63b-54eab7edbf4a",
+   "seller_id": "053b6317-8d1b-4cfd-b6f6-4b33bcdf17a9",
+   "category_id": "22222222-2222-2222-2222-222222222222",
+   "title": "I will create a React Native mobile app for iOS and Android",
+   "slug": "i-will-create-a-react-native-mobile-app-for-ios-and-android-ld8d",
+   "description": "<p>I will create a React Native mobile app for iOS and Android. I bring years of experience and a track record of happy clients. Here's what you get:</p><ul><li>Clear communication throughout the project</li><li>Fast turnaround</li><li>Quality work that matches the brief</li><li>Free post-delivery support</li></ul>",
+   "short_description": "I will create a React Native mobile app for iOS and Android",
+   "tags": [
+    "will",
+    "create",
+    "React",
+    "Native",
+    "mobile"
+   ],
+   "thumbnail_url": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=480&q=80&auto=format&fit=crop",
+   "gallery_images": [],
+   "faq": [],
+   "status": "active",
+   "total_orders": 10,
+   "total_reviews": 74,
+   "average_rating": 4.79,
+   "created_at": "2026-10-11T07:31:42.299683+00:00"
+  }
+ ],
+ "users": [
+  {
+   "id": "7605209f-55f6-4647-9579-e778a606deb6",
+   "username": "ahmaddev",
+   "full_name": "Ahmad Raza",
+   "country": "Pakistan",
+   "created_at": "2026-10-11T07:31:31.341684+00:00",
+   "is_seller": true,
+   "avatar_url": null
+  },
+  {
+   "id": "aa1a3937-e8ec-45cb-a4d9-77a4c6b26e91",
+   "username": "saradesigns",
+   "full_name": "Sara Khan",
+   "country": "Pakistan",
+   "created_at": "2026-10-11T07:31:32.881194+00:00",
+   "is_seller": true,
+   "avatar_url": null
+  },
+  {
+   "id": "92bc6d53-c41e-4f63-8ffc-fd0800f6c421",
+   "username": "nocodenoor",
+   "full_name": "Noor Fatima",
+   "country": "Pakistan",
+   "created_at": "2026-10-11T07:31:34.917267+00:00",
+   "is_seller": true,
+   "avatar_url": null
+  },
+  {
+   "id": "7e1d31d2-cb4e-434e-a446-bf0d0221da9d",
+   "username": "aibuilder_ali",
+   "full_name": "Ali Hassan",
+   "country": "Pakistan",
+   "created_at": "2026-10-11T07:31:36.195479+00:00",
+   "is_seller": true,
+   "avatar_url": null
+  },
+  {
+   "id": "053b6317-8d1b-4cfd-b6f6-4b33bcdf17a9",
+   "username": "mobilemaster_usman",
+   "full_name": "Usman Malik",
+   "country": "Pakistan",
+   "created_at": "2026-10-11T07:31:37.542722+00:00",
+   "is_seller": true,
+   "avatar_url": null
+  }
+ ],
+ "seller_profiles": [
+  {
+   "user_id": "7605209f-55f6-4647-9579-e778a606deb6",
+   "tagline": "Full-Stack Web & Mobile Developer | 5+ Years Experience",
+   "description": "Full-Stack Web & Mobile Developer | 5+ Years Experience. With years of experience helping clients achieve their goals, I bring quality, communication, and reliability to every project.",
+   "skills": [
+    "React",
+    "Node.js",
+    "Bubble.io",
+    "Next.js",
+    "React Native"
+   ],
+   "portfolio_items": [],
+   "seller_level": "top_rated",
+   "average_rating": 4.9,
+   "total_reviews_received": 0,
+   "total_orders_completed": 147,
+   "on_time_delivery_rate": 98,
+   "response_rate": 95,
+   "response_time_hours": 2
+  },
+  {
+   "user_id": "aa1a3937-e8ec-45cb-a4d9-77a4c6b26e91",
+   "tagline": "UI/UX Designer & Brand Identity Specialist",
+   "description": "UI/UX Designer & Brand Identity Specialist. With years of experience helping clients achieve their goals, I bring quality, communication, and reliability to every project.",
+   "skills": [
+    "Figma",
+    "Adobe XD",
+    "Illustrator",
+    "Brand Design"
+   ],
+   "portfolio_items": [],
+   "seller_level": "level_two",
+   "average_rating": 4.8,
+   "total_reviews_received": 0,
+   "total_orders_completed": 89,
+   "on_time_delivery_rate": 98,
+   "response_rate": 95,
+   "response_time_hours": 2
+  },
+  {
+   "user_id": "92bc6d53-c41e-4f63-8ffc-fd0800f6c421",
+   "tagline": "Bubble.io & Webflow Expert | MVP Builder",
+   "description": "Bubble.io & Webflow Expert | MVP Builder. With years of experience helping clients achieve their goals, I bring quality, communication, and reliability to every project.",
+   "skills": [
+    "Bubble.io",
+    "Webflow",
+    "No-Code",
+    "Airtable",
+    "Zapier"
+   ],
+   "portfolio_items": [],
+   "seller_level": "level_one",
+   "average_rating": 4.7,
+   "total_reviews_received": 0,
+   "total_orders_completed": 34,
+   "on_time_delivery_rate": 98,
+   "response_rate": 95,
+   "response_time_hours": 2
+  },
+  {
+   "user_id": "7e1d31d2-cb4e-434e-a446-bf0d0221da9d",
+   "tagline": "AI Integration & Automation Specialist",
+   "description": "AI Integration & Automation Specialist. With years of experience helping clients achieve their goals, I bring quality, communication, and reliability to every project.",
+   "skills": [
+    "OpenAI API",
+    "Python",
+    "n8n",
+    "Make.com",
+    "ChatGPT"
+   ],
+   "portfolio_items": [],
+   "seller_level": "level_one",
+   "average_rating": 4.6,
+   "total_reviews_received": 0,
+   "total_orders_completed": 28,
+   "on_time_delivery_rate": 98,
+   "response_rate": 95,
+   "response_time_hours": 2
+  },
+  {
+   "user_id": "053b6317-8d1b-4cfd-b6f6-4b33bcdf17a9",
+   "tagline": "React Native & Flutter Developer | 100+ Apps Built",
+   "description": "React Native & Flutter Developer | 100+ Apps Built. With years of experience helping clients achieve their goals, I bring quality, communication, and reliability to every project.",
+   "skills": [
+    "React Native",
+    "Flutter",
+    "Firebase",
+    "iOS",
+    "Android"
+   ],
+   "portfolio_items": [],
+   "seller_level": "level_two",
+   "average_rating": 4.8,
+   "total_reviews_received": 0,
+   "total_orders_completed": 63,
+   "on_time_delivery_rate": 98,
+   "response_rate": 95,
+   "response_time_hours": 2
+  }
+ ],
+ "gig_packages": [
+  {
+   "id": "a588c850-dc7e-4283-b454-f49f774d4d68",
+   "gig_id": "b7c4a9ee-6c53-4497-97af-e406db1243fb",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 50,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "167f8390-f810-42a3-9d45-b191988bd7d5",
+   "gig_id": "3fd9f9f7-a766-4f51-ac05-bacdd1415366",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 75,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "597bd1a3-e6ea-4314-b04a-bc6cf02383ae",
+   "gig_id": "2f7d632a-6c33-447e-ab46-7c228f3ca848",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 100,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "10dcc7ef-d288-4ec4-a041-a44616593827",
+   "gig_id": "b7c4a9ee-6c53-4497-97af-e406db1243fb",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 120,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "e4146252-374b-46bd-a6b6-a09594719d35",
+   "gig_id": "7f190992-6214-4367-bd07-1e8c509ebeab",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 150,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "9546a753-97bc-4f93-972d-c54d9b5033f7",
+   "gig_id": "3fd9f9f7-a766-4f51-ac05-bacdd1415366",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 150,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "02b394b4-5c2d-4058-abe1-d103f2d9f48d",
+   "gig_id": "67bb4cd7-ed9d-4646-8aef-59ed30a63397",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 150,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "35d8f74c-b3c6-4a79-8444-963f8eeccb30",
+   "gig_id": "4d293e55-69fa-488d-86e2-39a6c3fa4fa6",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 180,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "c648cb02-e8c0-4467-b8e3-759780ac43b0",
+   "gig_id": "a2189944-3927-41a2-b63b-54eab7edbf4a",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 200,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "aa09ac0c-6c85-481f-9bc1-caf7a56a24ca",
+   "gig_id": "7a3fd022-2c01-4dfa-bad9-6ca8c52fe231",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 200,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "efc71c12-abe6-4f6c-990f-1a4d63bdb8e5",
+   "gig_id": "c6f3fcac-6081-406f-b690-d93486657f7c",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 200,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "25905b8f-15f2-423e-a4b1-a8605541774c",
+   "gig_id": "2f7d632a-6c33-447e-ab46-7c228f3ca848",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 250,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "ff58bec8-eb19-4287-9dd3-f33f09fd1cdd",
+   "gig_id": "b7c4a9ee-6c53-4497-97af-e406db1243fb",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 250,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "fe2fc6b2-541c-4fee-8ee4-2f0992c06f77",
+   "gig_id": "2d1eb41a-6d7c-49af-80fe-35607c1cbff3",
+   "package_type": "basic",
+   "name": "Starter",
+   "description": "Basic package for simple needs",
+   "price": 250,
+   "delivery_days": 3,
+   "revisions": 1,
+   "features": [
+    {
+     "name": "Source files",
+     "included": false
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "071e5be0-ea93-4612-9c69-dedfaad00396",
+   "gig_id": "3fd9f9f7-a766-4f51-ac05-bacdd1415366",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 300,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "21513c2d-a91c-4b24-a323-3acea3e065f6",
+   "gig_id": "7f190992-6214-4367-bd07-1e8c509ebeab",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 350,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "dbf75628-2ac5-47eb-a51c-75928ac29453",
+   "gig_id": "67bb4cd7-ed9d-4646-8aef-59ed30a63397",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 400,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "97acae8c-c13c-4100-8939-d0e717e069df",
+   "gig_id": "4d293e55-69fa-488d-86e2-39a6c3fa4fa6",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 400,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "c135fbe1-c394-4a68-b0e2-270204db1e65",
+   "gig_id": "2f7d632a-6c33-447e-ab46-7c228f3ca848",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 450,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "5cadbafc-6b40-4f1d-8835-433a1b3bd5a0",
+   "gig_id": "7a3fd022-2c01-4dfa-bad9-6ca8c52fe231",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 450,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "c967fdc7-c70c-4d0a-99da-27545eb3816c",
+   "gig_id": "c6f3fcac-6081-406f-b690-d93486657f7c",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 500,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "2f05c634-1cfe-4863-8cc2-71cd5ee1fd13",
+   "gig_id": "a2189944-3927-41a2-b63b-54eab7edbf4a",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 500,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "4d1194e9-9b3d-4e6f-8215-cbd44b3e0a93",
+   "gig_id": "2d1eb41a-6d7c-49af-80fe-35607c1cbff3",
+   "package_type": "standard",
+   "name": "Standard",
+   "description": "Most popular, full service",
+   "price": 550,
+   "delivery_days": 7,
+   "revisions": 3,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": false
+    },
+    {
+     "name": "Priority support",
+     "included": false
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "160b07d7-c0b5-46c3-9c3e-8d0b281b7b50",
+   "gig_id": "7f190992-6214-4367-bd07-1e8c509ebeab",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 600,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "03aa3376-a657-465f-bb1f-47020301cb6e",
+   "gig_id": "67bb4cd7-ed9d-4646-8aef-59ed30a63397",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 700,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "68595136-5123-463e-abdc-51e8420e8465",
+   "gig_id": "4d293e55-69fa-488d-86e2-39a6c3fa4fa6",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 750,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "f67783eb-9952-448c-90f0-b9331dc2909d",
+   "gig_id": "7a3fd022-2c01-4dfa-bad9-6ca8c52fe231",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 800,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "a86a8ce8-29a3-447b-849f-b6aca01f09cb",
+   "gig_id": "a2189944-3927-41a2-b63b-54eab7edbf4a",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 900,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "c53d49b0-aab0-4e97-bfda-fb399e5167ec",
+   "gig_id": "2d1eb41a-6d7c-49af-80fe-35607c1cbff3",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 950,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  },
+  {
+   "id": "13e4d86b-c084-4861-a25b-569bbed79053",
+   "gig_id": "c6f3fcac-6081-406f-b690-d93486657f7c",
+   "package_type": "premium",
+   "name": "Premium",
+   "description": "Complete solution with all features",
+   "price": 1000,
+   "delivery_days": 14,
+   "revisions": 5,
+   "features": [
+    {
+     "name": "Source files",
+     "included": true
+    },
+    {
+     "name": "Commercial use rights",
+     "included": true
+    },
+    {
+     "name": "Priority support",
+     "included": true
+    },
+    {
+     "name": "Free revisions",
+     "included": true
+    }
+   ],
+   "is_active": true
+  }
+ ],
+ "gig_extras": [],
+ "reviews": []
+}

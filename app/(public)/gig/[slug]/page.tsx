@@ -10,15 +10,15 @@ import { OrderCard } from "@/components/gig/order-card";
 import { StickyMobileCTA } from "@/components/gig/sticky-mobile-cta";
 import { GigGallery } from "@/components/gig/gig-gallery";
 import { ReviewsSection } from "@/components/gig/reviews-section";
-import { createClient } from "@/lib/supabase/server";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 import { initials, isOnline } from "@/lib/utils/format";
 
 export const revalidate = 60;
 
-export default async function GigDetailPage({ params }: { params: { slug: string } }) {
-  const sb = createClient();
-  const { data: gig } = await sb.from("gigs").select("*").eq("slug", params.slug).single();
-  if (!gig || gig.status !== "active") notFound();
+async function loadGig(sb: PublicClient, slug: string) {
+  const { data: gig } = await sb.from("gigs").select("*").eq("slug", slug).single();
+  if (!gig || gig.status !== "active") return null;
 
   const [{ data: seller }, { data: profile }, { data: packages }, { data: extras }, { data: reviews }, { data: category }] =
     await Promise.all([
@@ -30,11 +30,19 @@ export default async function GigDetailPage({ params }: { params: { slug: string
       sb.from("categories").select("name, slug").eq("id", gig.category_id).single(),
     ]);
 
-  if (!seller || !profile || !packages || packages.length === 0) notFound();
+  if (!seller || !profile || !packages || packages.length === 0) return null;
+  return { gig, seller, profile, packages, extras, reviews, category };
+}
+
+export default async function GigDetailPage({ params }: { params: { slug: string } }) {
+  const { data, offline } = await withPublicData((sb) => loadGig(sb, params.slug));
+  if (!data) notFound();
+  const { gig, seller, profile, packages, extras, reviews, category } = data;
 
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 lg:pb-8">
         <nav aria-label="Breadcrumb" className="text-xs text-ink-subtle mb-5 flex items-center gap-1.5 flex-wrap">
           <Link href="/" className="hover:text-ink transition-colors">Home</Link>

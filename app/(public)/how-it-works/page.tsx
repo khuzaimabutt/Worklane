@@ -2,16 +2,23 @@ import Link from "next/link";
 import { Search, MessageCircle, ShieldCheck, CheckCircle2, Star, Wallet } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { cookies } from "next/headers";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { isSupabaseUp } from "@/lib/offline/health";
 
 export const metadata = {
   title: "How it works | Worklane",
   description: "From finding the right freelancer to releasing payment. See how this demo marketplace works for buyers and sellers. Payments are simulated.",
 };
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  cookies(); // checked per request
+  const offline = !(await isSupabaseUp());
+
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main>
         <section className="border-b border-line bg-canvas">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">

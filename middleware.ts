@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
+import { isSupabaseConfigured, isSupabaseUp } from "@/lib/offline/health";
+import { hasSessionCookie } from "@/lib/offline/session";
 
 // Note: /seller/[username] is PUBLIC; only /seller/{dashboard,gigs,orders,earnings,analytics,stripe} are protected.
 const AUTH_REQUIRED_EXACT = [
@@ -23,7 +25,37 @@ function isAuthRequired(pathname: string): boolean {
   return false;
 }
 
+// Pages that only work with a live database.
+const ACCOUNT_PAGES = ["/login", "/signup", "/forgot-password", "/become-seller", "/favorites", "/orders"];
+// API routes that still answer from sample data, plus cron jobs, which are left alone.
+const API_PASS_THROUGH = ["/api/search/suggest", "/api/categories", "/api/cron/"];
+
+function needsDatabase(pathname: string): boolean {
+  if (pathname.startsWith("/api/")) return !API_PASS_THROUGH.some((p) => pathname.startsWith(p));
+  if (ACCOUNT_PAGES.some((p) => pathname === p || pathname.startsWith(p + "/"))) return true;
+  return isAuthRequired(pathname) || ADMIN_REQUIRED.some((p) => pathname.startsWith(p));
+}
+
+/** What to serve while the database is unavailable. */
+function offlineResponse(request: NextRequest) {
+  const { pathname, searchParams } = request.nextUrl;
+  if (!needsDatabase(pathname)) return NextResponse.next();
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Sign-in and ordering are unavailable right now." }, { status: 503 });
+  }
+  const demo = pathname === "/checkout" && searchParams.has("gig") && searchParams.has("pkg");
+  const url = request.nextUrl.clone();
+  url.pathname = demo ? "/demo-order" : "/unavailable";
+  return NextResponse.rewrite(url);
+}
+
 export async function middleware(request: NextRequest) {
+  if (needsDatabase(request.nextUrl.pathname) || hasSessionCookie(request.cookies.getAll())) {
+    if (!(await isSupabaseUp())) return offlineResponse(request);
+  } else if (!isSupabaseConfigured()) {
+    return NextResponse.next();
+  }
+
   const { response, supabase, user } = await updateSession(request);
   const { pathname } = request.nextUrl;
 

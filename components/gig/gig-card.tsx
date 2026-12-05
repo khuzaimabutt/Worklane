@@ -60,6 +60,11 @@ export function GigCard({
         });
         return;
       }
+      if (res.status === 503) {
+        setFav(prev);
+        toast.error("Saving is unavailable right now");
+        return;
+      }
       if (!res.ok) {
         setFav(prev);
         toast.error("Couldn't update favorites");

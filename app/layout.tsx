@@ -3,6 +3,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { UserProvider } from "@/lib/contexts/user-context";
 import { createClient } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
+import { isSupabaseUp } from "@/lib/offline/health";
+import { hasSessionCookie } from "@/lib/offline/session";
 import type { User } from "@/types/database.types";
 
 export const metadata: Metadata = {
@@ -11,7 +14,9 @@ export const metadata: Metadata = {
 };
 
 async function getCurrentUser(): Promise<User | null> {
+  const session = hasSessionCookie(cookies().getAll()); // outside try: marks the page as per-request
   try {
+    if (session && !(await isSupabaseUp())) return null;
     const sb = createClient();
     const { data: { user: authUser } } = await sb.auth.getUser();
     if (!authUser) return null;

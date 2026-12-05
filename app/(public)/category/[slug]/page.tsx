@@ -4,14 +4,14 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
-import { createClient } from "@/lib/supabase/server";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 
 export const revalidate = 300;
 
-export default async function CategoryPage({ params }: { params: { slug: string } }) {
-  const sb = createClient();
-  const { data: category } = await sb.from("categories").select("*").eq("slug", params.slug).single();
-  if (!category) notFound();
+async function loadCategory(sb: PublicClient, slug: string) {
+  const { data: category } = await sb.from("categories").select("*").eq("slug", slug).single();
+  if (!category) return null;
 
   const { data: subcategories } = await sb
     .from("categories")
@@ -69,9 +69,18 @@ export default async function CategoryPage({ params }: { params: { slug: string 
     };
   });
 
+  return { category, subcategories, gigRows, gigs };
+}
+
+export default async function CategoryPage({ params }: { params: { slug: string } }) {
+  const { data, offline } = await withPublicData((sb) => loadCategory(sb, params.slug));
+  if (!data) notFound();
+  const { category, subcategories, gigRows, gigs } = data;
+
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main>
         <div className="border-b border-line bg-canvas-subtle">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">

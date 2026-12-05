@@ -4,7 +4,8 @@ import { Footer } from "@/components/layout/footer";
 import { GigCard, type GigCardData } from "@/components/gig/gig-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Search as SearchIcon, X } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { SampleNotice } from "@/components/offline/sample-notice";
+import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 import { SortSelect } from "./sort-select";
 import { MobileFilterTrigger } from "./mobile-filter-trigger";
 
@@ -45,9 +46,8 @@ function toArray(v?: string | string[]): string[] {
   return Array.isArray(v) ? v : [v];
 }
 
-async function searchGigs(params: SearchParams): Promise<{ gigs: GigRow[]; count: number }> {
+async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gigs: GigRow[]; count: number }> {
   try {
-    const sb = createClient();
     let query = sb
       .from("gigs")
       .select("id, slug, title, thumbnail_url, average_rating, total_reviews, seller_id, category_id")
@@ -163,7 +163,7 @@ function countActiveFilters(p: SearchParams) {
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
-  const { gigs } = await searchGigs(searchParams);
+  const { data: { gigs }, offline } = await withPublicData((sb) => searchGigs(sb, searchParams));
   const q = searchParams.q ?? "";
   const sort = searchParams.sort ?? "relevance";
   const activeCount = countActiveFilters(searchParams);
@@ -172,6 +172,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   return (
     <>
       <Navbar />
+      {offline && <SampleNotice />}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-6">
           <h1 className="font-heading text-2xl sm:text-3xl text-ink mb-1">
