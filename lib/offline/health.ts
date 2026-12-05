@@ -2,7 +2,7 @@
  * Tracks whether Supabase is reachable. Safe for both the Node and Edge runtimes
  * (each keeps its own short-lived memory).
  */
-const TIMEOUT_MS = 2500;
+const TIMEOUT_MS = 4000;
 const UP_TTL_MS = 10_000;
 const DOWN_TTL_MS = 15_000;
 
