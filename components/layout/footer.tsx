@@ -6,9 +6,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
         <Col title="Platform">
           <FooterLink href="/about">About</FooterLink>
-          <FooterLink href="/blog">Blog</FooterLink>
-          <FooterLink href="/careers">Careers</FooterLink>
-          <FooterLink href="/press">Press</FooterLink>
+          <FooterLink href="/search">Browse services</FooterLink>
+          <FooterLink href="/become-seller">Become a seller</FooterLink>
         </Col>
         <Col title="Categories">
           <FooterLink href="/category/web-development">Web development</FooterLink>
@@ -18,7 +17,6 @@ export function Footer() {
         </Col>
         <Col title="Support">
           <FooterLink href="/help">Help center</FooterLink>
-          <FooterLink href="/contact">Contact</FooterLink>
           <FooterLink href="/how-it-works">How it works</FooterLink>
         </Col>
         <Col title="Legal">
@@ -29,7 +27,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-3 flex-wrap text-xs text-ink-subtle">
-          <p>© {new Date().getFullYear()} Worklane. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Worklane. Portfolio demonstration with test payments only.</p>
           <Link href="/" className="text-base font-semibold text-brand-primary tracking-tight">
             Worklane
           </Link>

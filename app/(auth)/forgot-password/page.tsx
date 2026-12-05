@@ -45,10 +45,7 @@ export default function ForgotPasswordPage() {
                 reset link. The link expires in 1 hour.
               </p>
               <p className="text-xs text-ink-subtle leading-relaxed bg-canvas-subtle border border-line rounded-md p-3">
-                <strong>Portfolio demo:</strong> emails are logged, not actually sent. Check the{" "}
-                <Link href="/admin/emails" className="text-brand-primary-dark font-medium hover:underline">
-                  admin email inbox
-                </Link>.
+                <strong>Portfolio demo:</strong> delivery of reset emails is not guaranteed.
               </p>
             </div>
           ) : (
