@@ -47,7 +47,7 @@ const GIG_THUMBS: Array<{ title: string; thumb: string }> = [
   { title: "I will build a Flutter cross-platform mobile app",            thumb: unsplash("photo-1611078489935-0cb964de46d6") },
   { title: "I will design a modern UI/UX for your web or mobile app",     thumb: unsplash("photo-1559028012-481c04fa702d") },
   { title: "I will create a stunning logo and brand identity",            thumb: unsplash("photo-1626785774573-4b799315345d") },
-  { title: "I will integrate OpenAI ChatGPT into your application",       thumb: unsplash("photo-1677442136019-21780ecad995") },
+  { title: "I will integrate OpenAI ChatGPT into your application",       thumb: unsplash("photo-1531746790731-6c087fecd65a") },
   { title: "I will build a custom AI chatbot for your business",          thumb: unsplash("photo-1620712943543-bcc4688e7485") },
   { title: "I will build your Bubble.io MVP in 14 days",                  thumb: unsplash("photo-1559136555-9303baea8ebd") },
   { title: "I will design and build a Webflow website",                   thumb: unsplash("photo-1467232004584-a241de8bcf5d") },
