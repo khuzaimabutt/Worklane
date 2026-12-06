@@ -19,11 +19,11 @@ jobs:
     steps:
       - name: Ping keepalive endpoint
         env:
-          URL: ${{ vars.KEEPALIVE_URL || 'https://worklane-theta.vercel.app/api/cron/keepalive' }}
+          URL: ${{ vars.KEEPALIVE_URL || 'https://worklane-marketplace.vercel.app/api/cron/keepalive' }}
         run: |
           set -euo pipefail
           echo "Hitting $URL"
-          response=$(curl -fsS --max-time 30 "$URL")
+          response=$(curl -fsSL --max-time 30 "$URL")
           echo "$response"
           # Fail the workflow if the response indicates the DB is unreachable
           echo "$response" | grep -q '"ok":true' || { echo "Keepalive failed"; exit 1; }
