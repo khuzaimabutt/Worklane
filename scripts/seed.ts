@@ -89,7 +89,7 @@ const GIGS = [
   { seller: "saradesigns", category: "33333333-3333-3333-3333-333333333333", title: "I will create a stunning logo and brand identity", prices: [50, 120, 250],
     thumb: unsplash("photo-1626785774573-4b799315345d") /* branding mockup */ },
   { seller: "aibuilder_ali", category: "44444444-4444-4444-4444-444444444444", title: "I will integrate OpenAI ChatGPT into your application", prices: [100, 250, 450],
-    thumb: unsplash("photo-1531746790731-6c087fecd65a") /* white robot hand */ },
+    thumb: unsplash("photo-1675865254433-6ba341f0f00b") /* ChatGPT screen */ },
   { seller: "aibuilder_ali", category: "44444444-4444-4444-4444-444444444444", title: "I will build a custom AI chatbot for your business", prices: [150, 400, 700],
     thumb: unsplash("photo-1620712943543-bcc4688e7485") /* chatbot UI */ },
   { seller: "nocodenoor", category: "11111111-1111-1111-1111-111111111111", title: "I will build your Bubble.io MVP in 14 days", prices: [200, 500, 1000],

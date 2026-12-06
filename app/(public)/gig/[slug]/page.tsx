@@ -1,3 +1,4 @@
+import { fixThumb } from "@/lib/thumb";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, Clock, RotateCcw, ShieldCheck, Heart, Share2, MessageCircle } from "lucide-react";
@@ -99,7 +100,7 @@ export default async function GigDetailPage({ params }: { params: { slug: string
             </dl>
 
             <GigGallery
-              thumbnail={gig.thumbnail_url}
+              thumbnail={fixThumb(gig.thumbnail_url)}
               images={(gig.gallery_images as string[] | null) ?? []}
               title={gig.title}
             />

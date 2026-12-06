@@ -1,3 +1,4 @@
+import { fixThumb } from "@/lib/thumb";
 import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink, Package } from "lucide-react";
@@ -42,7 +43,7 @@ export default async function AdminGigsReviewPage() {
                 <div className="p-5 sm:p-6 flex gap-5">
                   <div className="relative w-32 h-20 sm:w-40 sm:h-24 rounded-xl bg-canvas-subtle overflow-hidden shrink-0 border border-line">
                     {g.thumbnail_url && (
-                      <Image src={g.thumbnail_url} alt="" fill className="object-cover" />
+                      <Image src={fixThumb(g.thumbnail_url)} alt="" fill className="object-cover" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">

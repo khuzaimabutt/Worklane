@@ -1,5 +1,6 @@
 "use client";
 
+import { fixThumb } from "@/lib/thumb";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -191,7 +192,7 @@ export function SearchAutocomplete({
                         icon={
                           g.thumbnail_url ? (
                             <div className="relative w-7 h-7 rounded-md overflow-hidden bg-canvas-subtle shrink-0">
-                              <Image src={g.thumbnail_url} alt="" fill className="object-cover" sizes="28px" />
+                              <Image src={fixThumb(g.thumbnail_url)} alt="" fill className="object-cover" sizes="28px" />
                             </div>
                           ) : (
                             <Sparkles className="w-4 h-4 text-ink-faint" />

@@ -1,3 +1,4 @@
+import { fixThumb } from "@/lib/thumb";
 import Link from "next/link";
 import {
   Globe,
@@ -143,7 +144,7 @@ async function loadHomeData(sb: PublicClient) {
       const gp = minPriceByGig.get((g as any).id);
       if (gp != null) minPriceByCat.set(cid, Math.min(minPriceByCat.get(cid) ?? Infinity, gp));
       titlesByCat.set(cid, [...(titlesByCat.get(cid) ?? []), (g as any).title]);
-      const thumb = (g as any).thumbnail_url as string | null;
+      const thumb = fixThumb((g as any).thumbnail_url as string | null);
       if (thumb) thumbsByCat.set(cid, [...(thumbsByCat.get(cid) ?? []), thumb].slice(0, 2));
     }
     const categoryCards: CategoryCardData[] = (parentCategories ?? []).map((c: any) => {

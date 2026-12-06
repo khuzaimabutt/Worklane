@@ -1,3 +1,4 @@
+import { fixThumb } from "@/lib/thumb";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -60,7 +61,7 @@ export default async function SellerGigsPage() {
               <div key={g.id} className="px-5 py-4 flex items-center gap-4 hover:bg-canvas-subtle transition-colors">
                 <div className="w-20 h-12 rounded-lg bg-canvas-subtle overflow-hidden relative shrink-0 border border-line">
                   {g.thumbnail_url && (
-                    <Image src={g.thumbnail_url} alt="" fill className="object-cover" />
+                    <Image src={fixThumb(g.thumbnail_url)} alt="" fill className="object-cover" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">

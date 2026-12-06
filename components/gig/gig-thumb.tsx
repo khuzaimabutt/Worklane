@@ -1,4 +1,5 @@
 "use client";
+import { fixThumb } from "@/lib/thumb";
 import Image from "next/image";
 import { useState } from "react";
 import { GigArt } from "./gig-art";
@@ -20,7 +21,7 @@ export function GigThumb({
   return (
     <>
       <div className="absolute inset-0 skeleton" aria-hidden />
-      <Image src={src} alt="" fill sizes={sizes} className={className} onError={() => setFailed(true)} />
+      <Image src={fixThumb(src)} alt="" fill sizes={sizes} className={className} onError={() => setFailed(true)} />
     </>
   );
 }
