@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
+import { groupPackages, lowestPrice, PACKAGE_COLUMNS } from "@/lib/utils/gig-packages";
 import { SampleNotice } from "@/components/offline/sample-notice";
 import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 
@@ -37,17 +38,12 @@ async function loadCategory(sb: PublicClient, slug: string) {
       ? sb.from("seller_profiles").select("user_id, seller_level").in("user_id", sellerIds)
       : Promise.resolve({ data: [] as any[] }),
     gigIds.length > 0
-      ? sb.from("gig_packages").select("gig_id, price").in("gig_id", gigIds)
+      ? sb.from("gig_packages").select(PACKAGE_COLUMNS).in("gig_id", gigIds)
       : Promise.resolve({ data: [] as any[] }),
   ]);
   const userById = new Map((users ?? []).map((u: any) => [u.id, u]));
   const profileById = new Map((profiles ?? []).map((p: any) => [p.user_id, p]));
-  const minPriceByGig = new Map<string, number>();
-  for (const p of packages ?? []) {
-    const cur = minPriceByGig.get((p as any).gig_id);
-    const price = Number((p as any).price);
-    if (cur == null || price < cur) minPriceByGig.set((p as any).gig_id, price);
-  }
+  const pkgByGig = groupPackages(packages);
 
   const gigs: GigCardData[] = (gigRows ?? []).map((g: any) => {
     const u = userById.get(g.seller_id) as any;
@@ -59,7 +55,8 @@ async function loadCategory(sb: PublicClient, slug: string) {
       thumbnail_url: g.thumbnail_url,
       average_rating: g.average_rating || 0,
       total_reviews: g.total_reviews || 0,
-      starting_price: minPriceByGig.get(g.id) ?? 0,
+      starting_price: lowestPrice(pkgByGig.get(g.id)),
+      packages: pkgByGig.get(g.id) ?? [],
       seller: {
         username: u?.username ?? "seller",
         full_name: u?.full_name ?? "Seller",
@@ -76,25 +73,41 @@ export default async function CategoryPage({ params }: { params: { slug: string 
   const { data, offline } = await withPublicData((sb) => loadCategory(sb, params.slug));
   if (!data) notFound();
   const { category, subcategories, gigRows, gigs } = data;
+  const prices = gigs.map((g) => g.starting_price).filter((n) => n > 0);
+  const fromPrice = prices.length ? Math.min(...prices) : 0;
+  const days = gigs.flatMap((g) => (g.packages ?? []).map((p) => p.delivery_days)).filter((n) => n > 0);
+  const fastest = days.length ? Math.min(...days) : 0;
 
   return (
     <>
       <Navbar />
       {offline && <SampleNotice />}
       <main>
-        <div className="border-b border-line bg-canvas-subtle">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-            <nav aria-label="Breadcrumb" className="text-xs text-ink-subtle mb-3 flex items-center gap-1.5">
-              <Link href="/" className="hover:text-ink transition-colors">Home</Link>
-              <ChevronRight className="w-3 h-3 text-ink-faint" />
-              <span className="text-ink-muted">{category.name}</span>
-            </nav>
-            <h1 className="font-heading text-3xl sm:text-4xl text-ink mb-2 text-balance">{category.name}</h1>
-            <p className="text-sm sm:text-base text-ink-muted max-w-2xl leading-relaxed">
-              {category.description ?? `Browse ${category.gig_count ?? gigs.length} services in ${category.name}.`}
-            </p>
+        <section className="relative bg-brand-primary text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-10 sm:pb-16 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
+            <div>
+              <nav aria-label="Breadcrumb" className="text-xs text-white/70 mb-4 flex items-center gap-1.5">
+                <Link href="/" className="hover:text-white transition-colors">Home</Link>
+                <ChevronRight className="w-3 h-3 text-white/50" />
+                <span className="text-white">{category.name}</span>
+              </nav>
+              <h1 className="font-heading text-3xl sm:text-5xl !text-white mb-3 text-balance leading-[1.05]">{category.name}</h1>
+              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                {category.description ?? `Browse ${gigs.length} services in ${category.name}.`}
+              </p>
+            </div>
+            {gigs.length > 0 && (
+              <dl className="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[420px]">
+                <Tile label={gigs.length === 1 ? "Service" : "Services"} value={String(gigs.length)} tone="bg-white text-ink" />
+                {fromPrice > 0 && <Tile label="Lowest price" value={`$${Math.round(fromPrice)}`} tone="bg-brand-accent text-white" />}
+                {fastest > 0 && <Tile label="Fastest delivery" value={`${fastest} ${fastest === 1 ? "day" : "days"}`} tone="bg-ink text-white" />}
+              </dl>
+            )}
           </div>
-        </div>
+          <svg className="absolute bottom-0 left-0 w-full h-6 sm:h-10 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 10 Q50 -4 100 10 Z" fill="currentColor" />
+          </svg>
+        </section>
 
         {subcategories && subcategories.length > 0 && (
           <div className="border-b border-line bg-white sticky top-16 z-30">
@@ -129,5 +142,14 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       </main>
       <Footer />
     </>
+  );
+}
+
+function Tile({ label, value, tone }: { label: string; value: string; tone: string }) {
+  return (
+    <div className={`rounded-2xl p-3 sm:p-4 ${tone}`}>
+      <dd className="font-display text-2xl sm:text-4xl leading-none tabular-nums">{value}</dd>
+      <dt className="mt-2 text-xs font-medium opacity-85">{label}</dt>
+    </div>
   );
 }

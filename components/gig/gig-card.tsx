@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { GigThumb } from "./gig-thumb";
-import { Heart, Star } from "lucide-react";
+import { Eye, Heart, Star } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -10,6 +10,8 @@ import { SellerLevelBadge } from "@/components/seller/seller-level-badge";
 import { formatMoney, initials } from "@/lib/utils/format";
 import type { SellerLevel } from "@/types/database.types";
 import { cn } from "@/lib/utils/cn";
+import type { CardPackage } from "@/lib/utils/gig-packages";
+import { QuickView } from "./quick-view";
 
 export interface GigCardData {
   id: string;
@@ -19,6 +21,7 @@ export interface GigCardData {
   average_rating: number;
   total_reviews: number;
   starting_price: number;
+  packages?: CardPackage[];
   seller: {
     username: string;
     full_name: string;
@@ -39,6 +42,7 @@ export function GigCard({
   const router = useRouter();
   const [fav, setFav] = useState(initialFavorited);
   const [pending, setPending] = useState(false);
+  const [quick, setQuick] = useState(false);
   const hasRating = gig.total_reviews > 0;
 
   async function toggleFavorite(e: React.MouseEvent) {
@@ -80,15 +84,19 @@ export function GigCard({
     }
   }
 
+  const pkgs = gig.packages ?? [];
   return (
-    <Link
-      href={`/gig/${gig.slug}`}
+    <div
       className={cn(
-        "group relative flex flex-col bg-white border border-line rounded-2xl overflow-hidden",
-        "transition-all duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-card-hover",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+        "group relative flex flex-col rounded-2xl bg-white border border-line shadow-card",
+        "transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-line-strong hover:shadow-card-hover",
+        "focus-within:ring-2 focus-within:ring-brand-primary focus-within:ring-offset-2 focus-within:ring-offset-canvas",
         className
       )}
+    >
+    <Link
+      href={`/gig/${gig.slug}`}
+      className="flex flex-1 flex-col overflow-hidden rounded-2xl focus-visible:outline-none"
     >
       <div className="relative aspect-[4/3] bg-canvas overflow-hidden m-1.5 mb-0 rounded-xl">
         <GigThumb
@@ -98,6 +106,16 @@ export function GigCard({
           sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 50vw"
         />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {pkgs.length > 0 && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full bg-ink/90 px-3 py-2.5 text-white transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 lg:block" aria-hidden>
+            <p className="text-2xs uppercase tracking-[0.12em] text-white/70 mb-1">Packages</p>
+            <p className="flex items-center gap-3 text-xs tabular-nums">
+              {pkgs.map((p) => (
+                <span key={p.type + p.price}><span className="capitalize text-white/70">{p.type}</span> ${Math.round(p.price)}</span>
+              ))}
+            </p>
+          </div>
+        )}
         <button
           onClick={toggleFavorite}
           disabled={pending}
@@ -149,6 +167,21 @@ export function GigCard({
         </div>
       </div>
     </Link>
+    {pkgs.length > 0 && (
+      <>
+        <button
+          type="button"
+          onClick={() => setQuick(true)}
+          className="absolute right-4 top-[3.9rem] z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-card backdrop-blur hover:bg-ink hover:text-white hover:scale-105 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          aria-label={`Quick view: ${gig.title}`}
+          title="Quick view"
+        >
+          <Eye className="h-4 w-4" aria-hidden />
+        </button>
+        <QuickView gig={gig} open={quick} onOpenChange={setQuick} />
+      </>
+    )}
+    </div>
   );
 }
 

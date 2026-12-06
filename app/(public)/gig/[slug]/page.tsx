@@ -92,6 +92,12 @@ export default async function GigDetailPage({ params }: { params: { slug: string
               </div>
             </div>
 
+            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
+              <GlanceTile label="Starting price" value={`$${Math.round(Math.min(...(packages as any[]).map((p) => Number(p.price))))}`} tone="bg-brand-primary text-white" />
+              <GlanceTile label="Fastest delivery" value={fastestLabel(packages as any[])} tone="bg-brand-accent text-white" />
+              <GlanceTile label="Packages" value={String(packages.length)} tone="bg-white text-ink border border-line-strong" />
+            </dl>
+
             <GigGallery
               thumbnail={gig.thumbnail_url}
               images={(gig.gallery_images as string[] | null) ?? []}
@@ -207,6 +213,15 @@ export default async function GigDetailPage({ params }: { params: { slug: string
   );
 }
 
+function GlanceTile({ label, value, tone }: { label: string; value: string; tone: string }) {
+  return (
+    <div className={`rounded-2xl p-3 sm:p-5 ${tone}`}>
+      <dd className="font-display text-2xl sm:text-4xl leading-none tabular-nums">{value}</dd>
+      <dt className="mt-2 text-xs sm:text-sm font-medium opacity-85">{label}</dt>
+    </div>
+  );
+}
+
 function StatRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between items-baseline">
@@ -225,4 +240,9 @@ function TrustBadge({ icon, label }: { icon: React.ReactNode; label: string }) {
       <p className="text-2xs text-ink-muted leading-tight font-medium">{label}</p>
     </div>
   );
+}
+
+function fastestLabel(packages: Array<{ delivery_days: number }>): string {
+  const d = Math.min(...packages.map((p) => Number(p.delivery_days)));
+  return `${d} ${d === 1 ? "day" : "days"}`;
 }

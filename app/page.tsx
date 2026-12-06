@@ -25,6 +25,8 @@ import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
 import { CategoryCard, type CategoryCardData } from "@/components/home/category-card";
 import { Reveal } from "@/components/home/reveal";
 import { CountUp } from "@/components/home/count-up";
+import { FloatingAction } from "@/components/home/floating-action";
+import { groupPackages, lowestPrice, PACKAGE_COLUMNS } from "@/lib/utils/gig-packages";
 import { OrderSteps } from "@/components/home/order-steps";
 
 export const revalidate = 3600;
@@ -117,18 +119,15 @@ async function loadHomeData(sb: PublicClient) {
         ? sb.from("seller_profiles").select("user_id, seller_level").in("user_id", sellerIdsForGigs)
         : Promise.resolve({ data: [] as any[] }),
       activeGigIds.length > 0
-        ? sb.from("gig_packages").select("gig_id, price").in("gig_id", activeGigIds)
+        ? sb.from("gig_packages").select(PACKAGE_COLUMNS).in("gig_id", activeGigIds)
         : Promise.resolve({ data: [] as any[] }),
     ]);
 
     const userById = new Map((users ?? []).map((u: any) => [u.id, u]));
     const profileById = new Map((profiles ?? []).map((p: any) => [p.user_id, p]));
+    const pkgByGig = groupPackages(packages);
     const minPriceByGig = new Map<string, number>();
-    for (const p of packages ?? []) {
-      const cur = minPriceByGig.get((p as any).gig_id);
-      const price = Number((p as any).price);
-      if (cur == null || price < cur) minPriceByGig.set((p as any).gig_id, price);
-    }
+    Array.from(pkgByGig.entries()).forEach(([id, list]) => minPriceByGig.set(id, lowestPrice(list)));
 
     // Per-category numbers, all from the database: active gig count, cheapest package, example chips.
     const parentOf = new Map<string, string>();
@@ -175,6 +174,7 @@ async function loadHomeData(sb: PublicClient) {
         average_rating: g.average_rating ?? 0,
         total_reviews: g.total_reviews ?? 0,
         starting_price: minPriceByGig.get(g.id) ?? 0,
+        packages: pkgByGig.get(g.id) ?? [],
         seller: {
           username: u?.username ?? "seller",
           full_name: u?.full_name ?? "Seller",
@@ -213,10 +213,6 @@ async function loadHomeData(sb: PublicClient) {
 export default async function HomePage() {
   const { data, offline } = await withPublicData(loadHomeData);
   const heroGigs = pickHeroGigs(data.featuredGigs);
-  const heroTiles = data.categoryCards.map((c) => {
-    const src = data.categories.find((x: any) => x.id === c.id) as any;
-    return { id: c.id, slug: c.slug, name: c.name, count: c.count, Icon: ICON_MAP[src?.icon_name] || Globe };
-  });
 
   return (
     <>
@@ -241,36 +237,14 @@ export default async function HomePage() {
               <div className="max-w-xl mb-8 rise rise-3">
                 <SearchAutocomplete size="lg" placeholder="Try landing page, logo or chatbot" />
               </div>
-              <div className="rise rise-3">
-                <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-ink-subtle mb-3">Or start with a category</p>
-                {heroTiles.length > 0 ? (
-                  <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl">
-                    {heroTiles.map((t) => (
-                      <li key={t.id}>
-                        <Link
-                          href={`/category/${t.slug}`}
-                          className="group flex min-h-[76px] items-center gap-3 rounded-2xl border border-line-strong bg-white/85 px-3.5 py-3 hover:border-brand-primary hover:bg-white hover:shadow-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-                        >
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary-50 text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors">
-                            <t.Icon className="h-5 w-5" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold leading-tight text-ink">{t.name}</span>
-                            <span className="block text-xs text-ink-subtle mt-0.5">
-                              {t.count === 0 ? "New" : t.count === 1 ? "1 service" : `${t.count} services`}
-                            </span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl" aria-hidden>
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <li key={i} className="h-[76px] rounded-2xl skeleton" />
-                    ))}
-                  </ul>
-                )}
+              <div className="rise rise-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href="/search" className="group inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink transition-colors">
+                  Browse all services
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+                <Link href="#categories" className="inline-flex items-center min-h-[44px] text-sm font-medium text-ink-muted hover:text-ink transition-colors">
+                  Or pick a category below
+                </Link>
               </div>
             </div>
 
@@ -330,36 +304,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="py-14 sm:py-20 border-b border-line">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <SectionHead
-              eyebrow="Pricing"
-              title="Transparent fees. No surprises at checkout."
-              sub="What a buyer pays and what a seller keeps on a $100 order. Illustrative figures for this demo: no fee is ever collected."
-            />
-            <div className="space-y-4 sm:space-y-5">
-              <FeeRow
-                label="Buyer pays"
-                blocks={[
-                  { k: "Service", v: "$100.00", tone: "cream" },
-                  { k: "Service fee (5.5%)", v: "+$5.50", tone: "orange" },
-                  { k: "Buyer pays", v: "$105.50", tone: "green" },
-                ]}
-              />
-              <FeeRow
-                label="Seller receives"
-                blocks={[
-                  { k: "Order amount", v: "$100.00", tone: "cream" },
-                  { k: "Commission (20%)", v: "-$20.00", tone: "orange" },
-                  { k: "Seller receives", v: "$80.00", tone: "ink" },
-                ]}
-              />
-            </div>
-          </div>
-        </section>
-
         {data.categoryCards.length > 0 ? (
-          <section className="py-16 sm:py-24">
+          <section id="categories" className="py-16 sm:py-24 scroll-mt-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <SectionHead
                 eyebrow="Categories"
@@ -412,14 +358,58 @@ export default async function HomePage() {
           </section>
         )}
 
+        <section className="relative bg-brand-primary text-white pt-16 pb-16 sm:pt-24 sm:pb-24">
+          <svg className="absolute top-0 left-0 w-full h-6 sm:h-12 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 0 H100 V0 Q50 14 0 0 Z" fill="currentColor" />
+          </svg>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="mb-8 sm:mb-10 max-w-2xl">
+              <p className="eyebrow !text-white/80 mb-3">
+                <span className="w-6 h-px bg-white/70" aria-hidden />
+                Pricing
+              </p>
+              <h2 className="font-heading text-3xl sm:text-5xl !text-white text-balance leading-[1.05]">Transparent fees. No surprises at checkout.</h2>
+              <p className="mt-4 text-sm sm:text-base text-white/80">
+                What a buyer pays and what a seller keeps on a $100 order. Illustrative figures for this demo: no fee is ever collected.
+              </p>
+            </div>
+            <div className="space-y-6">
+              <FeeRow
+                label="Buyer pays"
+                blocks={[
+                  { k: "Service", v: "$100.00", tone: "cream" },
+                  { k: "Service fee (5.5%)", v: "+$5.50", tone: "orange" },
+                  { k: "Buyer pays", v: "$105.50", tone: "ink" },
+                ]}
+              />
+              <FeeRow
+                label="Seller receives"
+                blocks={[
+                  { k: "Order amount", v: "$100.00", tone: "cream" },
+                  { k: "Commission (20%)", v: "-$20.00", tone: "orange" },
+                  { k: "Seller receives", v: "$80.00", tone: "light" },
+                ]}
+              />
+            </div>
+            {data.activeGigs > 0 && (
+              <dl className="mt-10 grid grid-cols-3 gap-3 sm:gap-5 border-t border-white/20 pt-8">
+                <div><dd className="font-display text-4xl sm:text-6xl leading-none tabular-nums"><CountUp value={data.activeGigs} /></dd><dt className="mt-2 text-xs sm:text-sm text-white/80">Active services</dt></div>
+                <div><dd className="font-display text-4xl sm:text-6xl leading-none tabular-nums"><CountUp value={data.categoryCards.length} /></dd><dt className="mt-2 text-xs sm:text-sm text-white/80">Categories</dt></div>
+                <div><dd className="font-display text-4xl sm:text-6xl leading-none tabular-nums"><CountUp value={data.verifiedSellers} /></dd><dt className="mt-2 text-xs sm:text-sm text-white/80">Sellers</dt></div>
+              </dl>
+            )}
+          </div>
+        </section>
+
         <section className="py-16 sm:py-24 border-t border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <SectionHead eyebrow="Most ordered" title="Popular right now" link={{ href: "/search?sort=best_selling", label: "See all" }} />
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div className="swipe-strip">
               {data.featuredGigs.length === 0
                 ? Array.from({ length: 4 }).map((_, i) => <GigCardSkeleton key={i} />)
                 : data.featuredGigs.map((g) => <GigCard key={g.id} gig={g} />)}
             </div>
+            <p className="mt-3 text-xs text-ink-subtle sm:hidden" aria-hidden>Swipe sideways for more</p>
           </div>
         </section>
 
@@ -434,7 +424,7 @@ export default async function HomePage() {
           <section className="py-16 sm:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <SectionHead eyebrow="Sellers" title="Highest rated sellers" />
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              <div className="swipe-strip swipe-strip-sellers">
                 {data.topSellers.map((s) => (
                   <SellerCard
                     key={s.username}
@@ -482,6 +472,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
+      <FloatingAction />
       <Footer />
     </>
   );
@@ -538,16 +529,16 @@ function Assurance({ icon, label }: { icon: React.ReactNode; label: string }) {
 }
 
 const TONES: Record<string, string> = {
-  cream: 'bg-white text-ink border border-line-strong',
+  cream: 'bg-white text-ink',
   orange: 'bg-brand-accent text-white',
-  green: 'bg-brand-primary text-white',
+  light: 'bg-canvas text-brand-primary-dark',
   ink: 'bg-ink text-white',
 };
 
 function FeeRow({ label, blocks }: { label: string; blocks: { k: string; v: string; tone: string }[] }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-ink mb-2.5">{label}</p>
+      <p className="text-sm font-semibold text-white/90 mb-2.5">{label}</p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
         {blocks.map((b) => (
           <div key={b.k} className={`rounded-2xl p-5 sm:p-6 ${TONES[b.tone]}`}>

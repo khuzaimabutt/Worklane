@@ -10,6 +10,7 @@ import { GigCard, type GigCardData } from "@/components/gig/gig-card";
 import { Button } from "@/components/ui/button";
 import { SampleNotice } from "@/components/offline/sample-notice";
 import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
+import { groupPackages, lowestPrice, PACKAGE_COLUMNS } from "@/lib/utils/gig-packages";
 import { initials, isOnline, countryFlag, formatDate } from "@/lib/utils/format";
 
 export const revalidate = 120;
@@ -25,13 +26,17 @@ async function loadSeller(sb: PublicClient, username: string) {
   ]);
 
   if (!profile) return null;
-  return { user, profile, gigs, reviews };
+  const gigIds = (gigs ?? []).map((g: any) => g.id);
+  const { data: pkgRows } = gigIds.length > 0
+    ? await sb.from("gig_packages").select(PACKAGE_COLUMNS).in("gig_id", gigIds)
+    : { data: [] as any[] };
+  return { user, profile, gigs, reviews, pkgByGig: groupPackages(pkgRows) };
 }
 
 export default async function SellerProfilePage({ params }: { params: { username: string } }) {
   const { data, offline } = await withPublicData((sb) => loadSeller(sb, params.username));
   if (!data) notFound();
-  const { user, profile, gigs, reviews } = data;
+  const { user, profile, gigs, reviews, pkgByGig } = data;
 
   const memberSince = new Date(user.created_at).getFullYear();
   const isVerified = (profile as any).is_verified ?? false;
@@ -46,9 +51,12 @@ export default async function SellerProfilePage({ params }: { params: { username
             backgroundImage: "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15) 1px, transparent 0)",
             backgroundSize: "24px 24px",
           }} />
+          <svg className="absolute bottom-0 left-0 w-full h-6 sm:h-10 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 10 Q50 -4 100 10 Z" fill="currentColor" />
+          </svg>
         </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20 pb-12">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20 pb-12">
           <div className="bg-white border border-line rounded-2xl overflow-hidden">
             <div className="p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row gap-6 items-start">
@@ -115,11 +123,11 @@ export default async function SellerProfilePage({ params }: { params: { username
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 border-t border-line">
-              <Stat label="Rating" value={profile.average_rating.toFixed(2)} />
-              <Stat label="Orders completed" value={profile.total_orders_completed.toString()} />
-              <Stat label="On-time delivery" value={`${profile.on_time_delivery_rate}%`} />
-              <Stat label="Response rate" value={`${profile.response_rate ?? "—"}%`} />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 p-3 sm:p-4 border-t border-line bg-canvas-subtle">
+              <Stat tone="bg-brand-primary text-white" label="Rating" value={profile.average_rating.toFixed(2)} />
+              <Stat tone="bg-white text-ink border border-line-strong" label="Orders completed" value={profile.total_orders_completed.toString()} />
+              <Stat tone="bg-brand-accent text-white" label="On-time delivery" value={`${profile.on_time_delivery_rate}%`} />
+              <Stat tone="bg-ink text-white" label="Response rate" value={`${profile.response_rate ?? "—"}%`} />
             </div>
           </div>
 
@@ -146,7 +154,8 @@ export default async function SellerProfilePage({ params }: { params: { username
                       thumbnail_url: g.thumbnail_url,
                       average_rating: g.average_rating || 0,
                       total_reviews: g.total_reviews || 0,
-                      starting_price: 50,
+                      starting_price: lowestPrice(pkgByGig.get(g.id)),
+                      packages: pkgByGig.get(g.id) ?? [],
                       seller: {
                         username: user.username,
                         full_name: user.full_name,
@@ -253,11 +262,11 @@ export default async function SellerProfilePage({ params }: { params: { username
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
-    <div className="text-center px-4 py-5 border-r border-line last:border-r-0 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r">
-      <p className="font-heading text-xl sm:text-2xl text-ink tabular-nums">{value}</p>
-      <p className="text-2xs uppercase tracking-wider text-ink-subtle mt-1 font-medium">{label}</p>
+    <div className={`rounded-2xl px-4 py-4 sm:py-5 ${tone}`}>
+      <p className="font-display text-3xl sm:text-4xl leading-none tabular-nums">{value}</p>
+      <p className="mt-2 text-xs font-medium opacity-85">{label}</p>
     </div>
   );
 }

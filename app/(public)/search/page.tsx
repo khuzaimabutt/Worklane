@@ -3,9 +3,11 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, type GigCardData } from "@/components/gig/gig-card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SearchAutocomplete } from "@/components/search/search-autocomplete";
 import { Search as SearchIcon, X } from "lucide-react";
 import { SampleNotice } from "@/components/offline/sample-notice";
 import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
+import { groupPackages, lowestPrice, PACKAGE_COLUMNS, type CardPackage } from "@/lib/utils/gig-packages";
 import { SortSelect } from "./sort-select";
 import { MobileFilterTrigger } from "./mobile-filter-trigger";
 
@@ -33,6 +35,7 @@ type GigRow = {
   seller_id: string;
   category_id: string;
   starting_price: number;
+  packages: CardPackage[];
   seller: {
     username: string;
     full_name: string;
@@ -41,19 +44,27 @@ type GigRow = {
   };
 };
 
+type Cat = { id: string; name: string; slug: string };
+
+function stripTags(html: unknown): string {
+  return String(html ?? "").replace(/<[^>]*>/g, " ");
+}
+
 function toArray(v?: string | string[]): string[] {
   if (!v) return [];
   return Array.isArray(v) ? v : [v];
 }
 
-async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gigs: GigRow[]; count: number }> {
+async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gigs: GigRow[]; count: number; cats: Cat[] }> {
+  let cats: Cat[] = [];
   try {
+    const { data: catRows } = await sb.from("categories").select("id, name, slug").is("parent_id", null).order("sort_order");
+    cats = (catRows ?? []) as Cat[];
     let query = sb
       .from("gigs")
-      .select("id, slug, title, thumbnail_url, average_rating, total_reviews, seller_id, category_id")
+      .select("id, slug, title, short_description, description, tags, thumbnail_url, average_rating, total_reviews, seller_id, category_id")
       .eq("status", "active");
 
-    if (params.q) query = query.textSearch("search_vector", params.q.split(" ").join(" & "));
     if (params.category) query = query.eq("category_id", params.category);
 
     const minRating = params.rating ? parseFloat(params.rating) : 0;
@@ -65,11 +76,25 @@ async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gig
     else if (sort === "best_selling") query = query.order("total_orders", { ascending: false });
     else query = query.order("total_orders", { ascending: false });
 
-    const page = parseInt(params.page ?? "1", 10);
-    query = query.range((page - 1) * 24, page * 24 - 1);
-
-    const { data: gigRows, count } = await query;
-    if (!gigRows || gigRows.length === 0) return { gigs: [], count: count ?? 0 };
+    // Keyword match is done here, on title, summary, description and tags, so partial words and
+    // names such as "Bubble.io" are found. (The old full-text query missed them.)
+    const page = Math.max(1, parseInt(params.page ?? "1", 10) || 1);
+    const words = (params.q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    let gigRows: any[] | null;
+    if (words.length > 0) {
+      const { data } = await query.limit(500);
+      gigRows = (data ?? [])
+        .filter((g: any) => {
+          const text = [g.title, g.short_description, stripTags(g.description), ...(g.tags ?? [])].join(" ").toLowerCase();
+          return words.every((w) => text.includes(w) || (w.length > 3 && text.includes(w.replace(/s$/, ""))));
+        })
+        .slice((page - 1) * 24, page * 24);
+    } else {
+      query = query.range((page - 1) * 24, page * 24 - 1);
+      ({ data: gigRows } = await query);
+    }
+    const count = gigRows?.length ?? 0;
+    if (!gigRows || gigRows.length === 0) return { gigs: [], count: count ?? 0, cats };
 
     const sellerIds = Array.from(new Set(gigRows.map((g: any) => g.seller_id)));
     const gigIds = gigRows.map((g: any) => g.id);
@@ -77,17 +102,12 @@ async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gig
     const [{ data: users }, { data: profiles }, { data: packages }] = await Promise.all([
       sb.from("users").select("id, username, full_name, avatar_url").in("id", sellerIds),
       sb.from("seller_profiles").select("user_id, seller_level").in("user_id", sellerIds),
-      sb.from("gig_packages").select("gig_id, price, delivery_days").in("gig_id", gigIds),
+      sb.from("gig_packages").select(PACKAGE_COLUMNS).in("gig_id", gigIds),
     ]);
 
     const userById = new Map((users ?? []).map((u: any) => [u.id, u]));
     const profileById = new Map((profiles ?? []).map((p: any) => [p.user_id, p]));
-    const pkgByGig = new Map<string, Array<{ price: number; delivery_days: number }>>();
-    for (const p of packages ?? []) {
-      const list = pkgByGig.get((p as any).gig_id) ?? [];
-      list.push({ price: Number((p as any).price), delivery_days: Number((p as any).delivery_days) });
-      pkgByGig.set((p as any).gig_id, list);
-    }
+    const pkgByGig = groupPackages(packages);
 
     const minPrice = params.min_price ? parseFloat(params.min_price) : null;
     const maxPrice = params.max_price ? parseFloat(params.max_price) : null;
@@ -98,10 +118,11 @@ async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gig
       const u = userById.get(g.seller_id) as any;
       const p = profileById.get(g.seller_id) as any;
       const pkgs = pkgByGig.get(g.id) ?? [];
-      const startingPrice = pkgs.length > 0 ? Math.min(...pkgs.map((x) => x.price)) : 0;
+      const startingPrice = lowestPrice(pkgs);
       return {
         ...g,
         starting_price: startingPrice,
+        packages: pkgs,
         seller: {
           username: u?.username ?? "seller",
           full_name: u?.full_name ?? "Seller",
@@ -124,9 +145,9 @@ async function searchGigs(sb: PublicClient, params: SearchParams): Promise<{ gig
       return true;
     });
 
-    return { gigs: filtered, count: count ?? 0 };
+    return { gigs: filtered, count: count ?? 0, cats };
   } catch {
-    return { gigs: [], count: 0 };
+    return { gigs: [], count: 0, cats };
   }
 }
 
@@ -163,7 +184,7 @@ function countActiveFilters(p: SearchParams) {
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
-  const { data: { gigs }, offline } = await withPublicData((sb) => searchGigs(sb, searchParams));
+  const { data: { gigs, cats }, offline } = await withPublicData((sb) => searchGigs(sb, searchParams));
   const q = searchParams.q ?? "";
   const sort = searchParams.sort ?? "relevance";
   const activeCount = countActiveFilters(searchParams);
@@ -173,26 +194,53 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
     <>
       <Navbar />
       {offline && <SampleNotice />}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <div className="mb-6">
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink mb-1">
-            {q ? `Results for "${q}"` : "Browse all services"}
-          </h1>
-          <p className="text-sm text-ink-subtle">
-            {gigs.length} {gigs.length === 1 ? "service" : "services"} available
-            {activeCount > 0 && (
-              <>
-                {" · "}
-                <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="text-brand-primary-dark hover:underline">
-                  Clear all filters
-                </Link>
-              </>
+      <main>
+        <section className="relative bg-brand-primary text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-10 sm:pb-16">
+            <p className="eyebrow !text-white/80 mb-3">
+              <span className="w-6 h-px bg-white/70" aria-hidden />
+              Search
+            </p>
+            <h1 className="font-heading text-3xl sm:text-5xl !text-white text-balance leading-[1.05] mb-2">
+              {q ? `Results for "${q}"` : "Browse all services"}
+            </h1>
+            <p className="text-sm sm:text-base text-white/80 mb-6">
+              {gigs.length} {gigs.length === 1 ? "service" : "services"} available
+              {activeCount > 0 && (
+                <>
+                  {" · "}
+                  <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="underline underline-offset-4 hover:text-white">
+                    Clear all filters
+                  </Link>
+                </>
+              )}
+            </p>
+            <div className="max-w-2xl">
+              <SearchAutocomplete size="lg" initialQuery={q} placeholder="Try landing page, logo or chatbot" />
+            </div>
+            {cats.length > 0 && (
+              <ul className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto sm:flex-wrap scrollbar-hide snap-x" aria-label="Categories">
+                {cats.map((c) => (
+                  <li key={c.id} className="shrink-0 snap-start">
+                    <Link
+                      href={`/category/${c.slug}`}
+                      className="inline-flex h-9 items-center rounded-full border border-white/30 bg-white/10 px-4 text-sm font-medium text-white hover:bg-white hover:text-ink transition-colors"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
-          </p>
-        </div>
+          </div>
+          <svg className="absolute bottom-0 left-0 w-full h-6 sm:h-10 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 10 Q50 -4 100 10 Z" fill="currentColor" />
+          </svg>
+        </section>
 
-        <div className="grid lg:grid-cols-[260px_1fr] gap-6 lg:gap-8">
-          <aside className="lg:sticky lg:top-20 lg:self-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div className="grid min-w-0 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-8">
+          <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start">
             <FilterSidebar searchParams={searchParams} selectedLevels={selectedLevels} />
           </aside>
 
@@ -258,6 +306,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     average_rating: g.average_rating ?? 0,
                     total_reviews: g.total_reviews ?? 0,
                     starting_price: g.starting_price,
+                    packages: g.packages,
                     seller: g.seller,
                   };
                   return <GigCard key={g.id} gig={card} />;
@@ -266,6 +315,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             )}
           </div>
         </div>
+      </div>
       </main>
       <Footer />
     </>

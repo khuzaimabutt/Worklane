@@ -95,7 +95,7 @@ export function Navbar() {
           Worklane
         </Link>
 
-        <div className={cn("hidden md:block flex-1 min-w-0 max-w-xl", pathname === "/" && "md:hidden")}>
+        <div className={cn("hidden md:block flex-1 min-w-0 max-w-xl", (pathname === "/" || pathname === "/search") && "md:hidden")}>
           <SearchAutocomplete placeholder="What service are you looking for?" />
         </div>
 
