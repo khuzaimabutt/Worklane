@@ -25,10 +25,10 @@ export function HeroFilm() {
 
   return (
     <div className="absolute inset-0" aria-hidden>
-      <Image src="/home/hero-poster.webp" alt="" fill priority sizes="100vw" className="object-cover" />
+      <Image src="/home/hero-poster.webp" alt="" fill priority sizes="100vw" className="object-cover object-[70%_center] lg:object-center" />
       {play && (
         <video
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[70%_center] lg:object-center transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
           autoPlay
           muted
           loop
