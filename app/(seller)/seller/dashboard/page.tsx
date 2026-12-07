@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Plus, ArrowRight, Wallet, Clock, TrendingUp, Coins, Package, ShoppingBag, Star, Check } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SellerLevelBadge } from "@/components/seller/seller-level-badge";
@@ -41,26 +42,9 @@ export default async function SellerDashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <header className="flex items-start justify-between mb-8 flex-wrap gap-4">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Seller dashboard</p>
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="font-heading text-2xl sm:text-3xl text-ink">
-                Hi, {user.full_name.split(" ")[0]}
-              </h1>
-              <SellerLevelBadge level={profile.seller_level} />
-            </div>
-            <p className="text-sm text-ink-subtle mt-1">@{user.username}</p>
-          </div>
-          <Link
-            href="/seller/gigs/create"
-            className="inline-flex h-10 px-4 items-center gap-2 rounded-md bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors shrink-0"
-          >
-            <Plus className="w-4 h-4" />
-            Create a gig
-          </Link>
-        </header>
+      <main>
+        <PageHead title={`Hi, ${user.full_name.split(" ")[0]}`} lead={<span className="inline-flex items-center gap-2">@{user.username} <SellerLevelBadge level={profile.seller_level} /></span>} aside={<Link href="/seller/gigs/create" className="inline-flex h-11 px-5 items-center gap-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors"><Plus className="w-4 h-4" />Create a gig</Link>} />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <BalanceCard
@@ -170,6 +154,7 @@ export default async function SellerDashboardPage() {
             <ProgressRow label="Average rating" value={profile.average_rating} target={4.5} unit="★" precision={2} />
           </div>
         </div>
+      </div>
       </main>
       <Footer />
     </>

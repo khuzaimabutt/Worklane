@@ -1,7 +1,9 @@
+import { safeHtml } from "@/lib/utils/safe-html";
 import { fixThumb } from "@/lib/thumb";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight, Clock, RotateCcw, ShieldCheck, Heart, Share2, MessageCircle } from "lucide-react";
+import { ChevronRight, Clock, RotateCcw, ShieldCheck, MessageCircle } from "lucide-react";
+import { SaveShare } from "@/components/gig/save-share";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -32,13 +34,15 @@ async function loadGig(sb: PublicClient, slug: string) {
     ]);
 
   if (!seller || !profile || !packages || packages.length === 0) return null;
-  return { gig, seller, profile, packages, extras, reviews, category };
+  const buyerIds = Array.from(new Set((reviews ?? []).map((r: { buyer_id: string }) => r.buyer_id)));
+  const authors = buyerIds.length ? (await sb.from("users").select("id, full_name, avatar_url").in("id", buyerIds)).data : [];
+  return { gig, seller, profile, packages, extras, reviews, category, authors };
 }
 
 export default async function GigDetailPage({ params }: { params: { slug: string } }) {
   const { data, offline } = await withPublicData((sb) => loadGig(sb, params.slug));
   if (!data) notFound();
-  const { gig, seller, profile, packages, extras, reviews, category } = data;
+  const { gig, seller, profile, packages, extras, reviews, category, authors } = data;
 
   return (
     <>
@@ -62,7 +66,7 @@ export default async function GigDetailPage({ params }: { params: { slug: string
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10">
           <div className="lg:col-span-8 space-y-6">
             <div>
-              <h1 className="font-heading text-2xl sm:text-3xl lg:text-[2rem] text-ink text-balance leading-tight mb-4">
+              <h1 className="font-heading text-4xl sm:text-5xl text-ink text-balance leading-[1.02] mb-4">
                 {gig.title}
               </h1>
 
@@ -93,12 +97,6 @@ export default async function GigDetailPage({ params }: { params: { slug: string
               </div>
             </div>
 
-            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
-              <GlanceTile label="Starting price" value={`$${Math.round(Math.min(...(packages as any[]).map((p) => Number(p.price))))}`} tone="bg-brand-primary text-white" />
-              <GlanceTile label="Fastest delivery" value={fastestLabel(packages as any[])} tone="bg-brand-accent text-white" />
-              <GlanceTile label="Packages" value={String(packages.length)} tone="bg-white text-ink border border-line-strong" />
-            </dl>
-
             <GigGallery
               thumbnail={fixThumb(gig.thumbnail_url)}
               images={(gig.gallery_images as string[] | null) ?? []}
@@ -106,11 +104,11 @@ export default async function GigDetailPage({ params }: { params: { slug: string
             />
 
 
-            <section className="bg-white border border-line rounded-2xl p-6 sm:p-7">
-              <h2 className="font-heading text-lg text-ink mb-4">About this gig</h2>
+            <section className="bg-white border border-line p-6 sm:p-8">
+              <h2 className="font-heading text-3xl text-ink mb-4">About this gig</h2>
               <div
-                className="prose prose-sm max-w-none prose-headings:font-semibold prose-headings:text-ink prose-p:text-ink prose-strong:text-ink prose-a:text-brand-primary-dark"
-                dangerouslySetInnerHTML={{ __html: gig.description }}
+                className="gig-body"
+                dangerouslySetInnerHTML={{ __html: safeHtml(gig.description) }}
               />
 
               {gig.tags && gig.tags.length > 0 && (
@@ -128,8 +126,8 @@ export default async function GigDetailPage({ params }: { params: { slug: string
             </section>
 
             {gig.faq && Array.isArray(gig.faq) && gig.faq.length > 0 && (
-              <section className="bg-white border border-line rounded-2xl p-6 sm:p-7">
-                <h2 className="font-heading text-lg text-ink mb-4">Frequently asked questions</h2>
+              <section className="bg-white border border-line p-6 sm:p-8">
+                <h2 className="font-heading text-3xl text-ink mb-4">Frequently asked questions</h2>
                 <div className="divide-y divide-line">
                   {(gig.faq as Array<{ question: string; answer: string }>).map((f, i) => (
                     <details key={i} className="group py-4 first:pt-0 last:pb-0">
@@ -144,8 +142,8 @@ export default async function GigDetailPage({ params }: { params: { slug: string
               </section>
             )}
 
-            <section className="bg-white border border-line rounded-2xl p-6 sm:p-7">
-              <h2 className="font-heading text-lg text-ink mb-5">About the seller</h2>
+            <section className="bg-white border border-line p-6 sm:p-8">
+              <h2 className="font-heading text-3xl text-ink mb-5">About the seller</h2>
               <div className="flex gap-5 items-start">
                 <Avatar className="w-16 h-16 shrink-0 border border-line">
                   {seller.avatar_url && <AvatarImage src={seller.avatar_url} />}
@@ -170,10 +168,10 @@ export default async function GigDetailPage({ params }: { params: { slug: string
                     <Link href={`/seller/${seller.username}`} className="btn-secondary">
                       View profile
                     </Link>
-                    <button className="btn-ghost">
+                    <Link href={`/messages?with=${gig.seller_id}`} className="btn-ghost">
                       <MessageCircle className="w-4 h-4" />
                       Contact
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -181,14 +179,14 @@ export default async function GigDetailPage({ params }: { params: { slug: string
 
             <ReviewsSection
               reviews={reviews ?? []}
+              authors={authors ?? []}
               averageRating={gig.average_rating || 0}
-              totalReviews={gig.total_reviews || 0}
             />
           </div>
 
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24 space-y-3">
-              <OrderCard packages={packages as any} extras={extras as any} gigId={gig.id} />
+              <OrderCard packages={packages as any} extras={extras as any} gigId={gig.id} sellerId={gig.seller_id} />
 
               <div className="bg-white border border-line rounded-xl p-4 grid grid-cols-3 gap-2">
                 <TrustBadge icon={<Clock className="w-4 h-4" />} label="On-time delivery" />
@@ -196,14 +194,7 @@ export default async function GigDetailPage({ params }: { params: { slug: string
                 <TrustBadge icon={<ShieldCheck className="w-4 h-4" />} label="Simulated escrow" />
               </div>
 
-              <div className="flex gap-2">
-                <button className="flex-1 inline-flex items-center justify-center gap-2 h-10 bg-white border border-line-strong rounded-md text-sm font-medium text-ink-muted hover:bg-canvas-subtle hover:text-ink transition-colors">
-                  <Heart className="w-4 h-4" /> Save
-                </button>
-                <button className="flex-1 inline-flex items-center justify-center gap-2 h-10 bg-white border border-line-strong rounded-md text-sm font-medium text-ink-muted hover:bg-canvas-subtle hover:text-ink transition-colors">
-                  <Share2 className="w-4 h-4" /> Share
-                </button>
-              </div>
+              <SaveShare gigId={gig.id} title={gig.title} />
             </div>
           </div>
         </div>
@@ -211,15 +202,6 @@ export default async function GigDetailPage({ params }: { params: { slug: string
       <StickyMobileCTA gigId={gig.id} packages={packages as any} />
       <Footer />
     </>
-  );
-}
-
-function GlanceTile({ label, value, tone }: { label: string; value: string; tone: string }) {
-  return (
-    <div className={`rounded-2xl p-3 sm:p-5 ${tone}`}>
-      <dd className="font-display text-2xl sm:text-4xl leading-none tabular-nums">{value}</dd>
-      <dt className="mt-2 text-xs sm:text-sm font-medium opacity-85">{label}</dt>
-    </div>
   );
 }
 
@@ -243,7 +225,4 @@ function TrustBadge({ icon, label }: { icon: React.ReactNode; label: string }) {
   );
 }
 
-function fastestLabel(packages: Array<{ delivery_days: number }>): string {
-  const d = Math.min(...packages.map((p) => Number(p.delivery_days)));
-  return `${d} ${d === 1 ? "day" : "days"}`;
-}
+

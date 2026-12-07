@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { Plus, Eye, MousePointerClick, ShoppingBag, Package } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Badge } from "@/components/ui/badge";
@@ -30,21 +31,9 @@ export default async function SellerGigsPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <header className="flex items-start justify-between mb-8 flex-wrap gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Seller</p>
-            <h1 className="font-heading text-2xl sm:text-3xl text-ink">Your gigs</h1>
-            <p className="text-sm text-ink-subtle mt-1">{gigs?.length ?? 0} total</p>
-          </div>
-          <Link
-            href="/seller/gigs/create"
-            className="inline-flex h-10 px-4 items-center gap-2 rounded-md bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            Create gig
-          </Link>
-        </header>
+      <main>
+        <PageHead width="max-w-6xl" title="Your gigs" lead={`${gigs?.length ?? 0} total.`} aside={<Link href="/seller/gigs/create" className="inline-flex h-11 px-5 items-center gap-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors"><Plus className="w-4 h-4" />Create a gig</Link>} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         {!gigs || gigs.length === 0 ? (
           <div className="bg-white border border-line rounded-2xl p-12 text-center">
@@ -93,6 +82,7 @@ export default async function SellerGigsPage() {
             ))}
           </div>
         )}
+      </div>
       </main>
       <Footer />
     </>

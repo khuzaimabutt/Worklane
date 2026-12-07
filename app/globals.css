@@ -344,3 +344,17 @@ body:has(#make-an-order) header.nav-shell { background-color: rgba(245, 242, 234
   .line-up { animation: line-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 @keyframes line-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+/* The whole site sits on the homepage's paper */
+body { background-image: url("/home/paper.webp"); background-size: 520px; }
+
+/* Seller-written listing text */
+.gig-body { color: #15201C; font-size: 0.95rem; line-height: 1.7; }
+.gig-body h2, .gig-body h3, .gig-body h4 { margin: 1.5rem 0 0.5rem; font-weight: 600; font-size: 1rem; }
+.gig-body p + p { margin-top: 0.75rem; }
+.gig-body ul, .gig-body ol { padding-left: 1.25rem; }
+.gig-body ul { list-style: disc; }
+.gig-body ol { list-style: decimal; }
+.gig-body li { margin: 0.3rem 0; }
+.gig-body li::marker { color: #C2410C; }
+.gig-body a { color: #0F5C4D; text-decoration: underline; }

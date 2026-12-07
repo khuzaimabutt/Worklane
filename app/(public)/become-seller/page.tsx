@@ -7,6 +7,7 @@ import confetti from "canvas-confetti";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { TagInput } from "@/components/ui/tag-input";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { createClient } from "@/lib/supabase/client";
@@ -81,12 +82,9 @@ export default function BecomeSellerPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <header className="text-center mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary-dark mb-2">Seller onboarding</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Become a seller</h1>
-          <p className="text-sm text-ink-subtle mt-1">Takes about 2 minutes.</p>
-        </header>
+      <main>
+        <PageHead width="max-w-3xl" title="Become a seller" lead="Four short steps, about two minutes." />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
 
         <ol className="flex items-center justify-between mb-8" aria-label="Onboarding steps">
           {STEPS.map((label, i) => {
@@ -293,6 +291,7 @@ export default function BecomeSellerPage() {
             </div>
           )}
         </div>
+      </div>
       </main>
       <Footer />
     </>

@@ -67,7 +67,7 @@ export async function middleware(request: NextRequest) {
 
   if (isAuthRequired(pathname) && !user) {
     const redirect = new URL("/login", request.url);
-    redirect.searchParams.set("redirect", pathname);
+    redirect.searchParams.set("redirect", pathname + request.nextUrl.search);
     return NextResponse.redirect(redirect);
   }
 

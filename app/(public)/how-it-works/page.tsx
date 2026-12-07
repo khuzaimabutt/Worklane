@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Search, MessageCircle, ShieldCheck, CheckCircle2, Star, Wallet } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
+import { Slip } from "@/components/layout/slip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { cookies } from "next/headers";
@@ -20,18 +22,12 @@ export default async function HowItWorksPage() {
       <Navbar />
       {offline && <SampleNotice />}
       <main>
-        <section className="border-b border-line bg-canvas">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary-dark mb-3">How it works</p>
-            <h1 className="font-heading text-3xl sm:text-5xl text-ink text-balance leading-tight mb-4">
-              Hire with clear terms. See how payouts work.
-            </h1>
-            <p className="text-lg text-ink-muted leading-relaxed text-balance">
-              Whether you&apos;re buying a service or selling one, Worklane is built around a simple promise:
-              clear pricing, escrow-style payment steps and reviews tied to orders. This is a portfolio demo, so all payments and payouts are simulated.
-            </p>
-          </div>
-        </section>
+        <PageHead
+          width="max-w-5xl"
+          title="Hire with clear terms."
+          lead="Fixed prices, an escrow-style payment and reviews tied to real orders. This is a portfolio demo, so every payment and payout is simulated."
+          aside={<Slip rows={[["Buyer fee", "5.5%"], ["Seller commission", "20%"], ["Payment released", "on approval"]]} />}
+        />
 
         <section className="py-16 sm:py-20 border-b border-line">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Input } from "@/components/ui/input";
@@ -99,14 +100,9 @@ export default function CreateGigPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Seller</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Create a gig</h1>
-          <p className="text-sm text-ink-subtle mt-1">
-            Step {step} of {STEPS.length} · {STEPS[step - 1]}
-          </p>
-        </header>
+      <main>
+        <PageHead width="max-w-3xl" title="Create a gig" lead={`Step ${step} of ${STEPS.length}: ${STEPS[step - 1]}`} />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
 
         <ol className="flex gap-1.5 mb-8">
           {STEPS.map((label, i) => {
@@ -281,6 +277,7 @@ export default function CreateGigPage() {
             )}
           </div>
         </div>
+      </div>
       </main>
       <Footer />
     </>

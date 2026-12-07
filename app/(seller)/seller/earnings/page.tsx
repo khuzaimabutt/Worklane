@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Wallet, Clock, Coins, XCircle, Landmark } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +25,7 @@ export default async function SellerEarningsPage() {
 
   const { data: clearing } = await sb
     .from("orders")
-    .select("id, order_number, package_snapshot, seller_earnings, funds_cleared_at, status")
+    .select("id, order_number, package_snapshot, seller_earnings, funds_cleared_at, status, gigs(title)")
     .eq("seller_id", au.id)
     .eq("status", "completed")
     .eq("funds_cleared", false);
@@ -41,12 +42,9 @@ export default async function SellerEarningsPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Seller</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Earnings</h1>
-          <p className="text-sm text-ink-subtle mt-1">Balance, clearing schedule, and withdrawals.</p>
-        </header>
+      <main>
+        <PageHead width="max-w-5xl" title="Earnings" lead="Balance, clearing schedule and withdrawals." />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <BalanceCard label="Available" value={formatMoney(profile.balance_available)} icon={<Wallet className="w-4 h-4" />} accent />
@@ -93,7 +91,7 @@ export default async function SellerEarningsPage() {
               rightAlign={[false, false, true, true]}
               rows={clearing.map((c) => [
                 <span key="num" className="font-mono text-2xs text-ink-subtle">{c.order_number}</span>,
-                <span key="name" className="text-ink">{(c.package_snapshot as any)?.name ?? "—"}</span>,
+                <span key="name" className="text-ink">{(c as any).gigs?.title ?? (c.package_snapshot as any)?.name ?? "-"}</span>,
                 <span key="amt" className="text-ink font-medium tabular-nums">{formatMoney(c.seller_earnings)}</span>,
                 <span key="clears" className="text-ink-subtle text-xs">{c.funds_cleared_at ? formatDate(c.funds_cleared_at) : "—"}</span>,
               ])}
@@ -117,6 +115,7 @@ export default async function SellerEarningsPage() {
             />
           )}
         </section>
+      </div>
       </main>
       <Footer />
     </>

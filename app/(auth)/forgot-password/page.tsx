@@ -26,14 +26,15 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-canvas px-4 py-12">
+    <div className="paper min-h-screen flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="text-2xl font-semibold text-brand-primary tracking-tight">
+          <Link href="/" className="font-heading text-4xl text-brand-primary">
             Worklane
           </Link>
         </div>
-        <div className="bg-white p-7 sm:p-8 rounded-2xl border border-line shadow-card">
+        <div className="relative bg-white p-7 sm:p-8 shadow-card-hover">
+          <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-2" aria-hidden />
           {sent ? (
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-primary-50 text-brand-primary-dark flex items-center justify-center">
@@ -50,7 +51,7 @@ export default function ForgotPasswordPage() {
             </div>
           ) : (
             <>
-              <h1 className="font-heading text-2xl text-ink text-center mb-1.5">Reset password</h1>
+              <h1 className="font-heading text-4xl text-ink text-center mb-1.5">Reset password</h1>
               <p className="text-sm text-ink-subtle text-center mb-6">
                 We&apos;ll email you a link to set a new password.
               </p>

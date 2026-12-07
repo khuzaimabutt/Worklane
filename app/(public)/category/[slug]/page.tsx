@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { PageHead } from "@/components/layout/page-head";
+import { Slip } from "@/components/layout/slip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
@@ -69,6 +71,13 @@ async function loadCategory(sb: PublicClient, slug: string) {
   return { category, subcategories, gigRows, gigs };
 }
 
+const PHOTOS: Record<string, string> = {
+  "web-development": "/home/cat-web.webp",
+  "mobile-development": "/home/cat-mobile.webp",
+  "design-creative": "/home/cat-design.webp",
+  "ai-automation": "/home/cat-ai.webp",
+};
+
 export default async function CategoryPage({ params }: { params: { slug: string } }) {
   const { data, offline } = await withPublicData((sb) => loadCategory(sb, params.slug));
   if (!data) notFound();
@@ -83,31 +92,30 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       <Navbar />
       {offline && <SampleNotice />}
       <main>
-        <section className="relative bg-brand-primary text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-10 sm:pb-16 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
-            <div>
-              <nav aria-label="Breadcrumb" className="text-xs text-white/70 mb-4 flex items-center gap-1.5">
-                <Link href="/" className="hover:text-white transition-colors">Home</Link>
-                <ChevronRight className="w-3 h-3 text-white/50" />
-                <span className="text-white">{category.name}</span>
-              </nav>
-              <h1 className="font-heading text-3xl sm:text-5xl !text-white mb-3 text-balance leading-[1.05]">{category.name}</h1>
-              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-                {category.description ?? `Browse ${gigs.length} services in ${category.name}.`}
-              </p>
-            </div>
-            {gigs.length > 0 && (
-              <dl className="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[420px]">
-                <Tile label={gigs.length === 1 ? "Service" : "Services"} value={String(gigs.length)} tone="bg-white text-ink" />
-                {fromPrice > 0 && <Tile label="Lowest price" value={`$${Math.round(fromPrice)}`} tone="bg-brand-accent text-white" />}
-                {fastest > 0 && <Tile label="Fastest delivery" value={`${fastest} ${fastest === 1 ? "day" : "days"}`} tone="bg-ink text-white" />}
-              </dl>
-            )}
-          </div>
-          <svg className="absolute bottom-0 left-0 w-full h-6 sm:h-10 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
-            <path d="M0 10 Q50 -4 100 10 Z" fill="currentColor" />
-          </svg>
-        </section>
+        <PageHead
+          crumbs={[{ label: "Home", href: "/" }, { label: category.name }]}
+          title={category.name}
+          lead={category.description ?? "Every service here shows its price and delivery time up front."}
+          aside={
+            gigs.length > 0 && (
+              <div className="flex items-end gap-8">
+                {PHOTOS[category.slug] && (
+                  <div className="relative hidden -rotate-2 bg-white p-2 shadow-card-hover xl:block">
+                    <span className="tape -top-3 left-8 -rotate-6" aria-hidden />
+                    <Image src={PHOTOS[category.slug]} alt="" width={220} height={150} className="h-36 w-52 object-cover" />
+                  </div>
+                )}
+                <Slip
+                  rows={[
+                    ["Services", gigs.length],
+                    ...(fromPrice > 0 ? [["From", `$${Math.round(fromPrice)}`] as [string, string]] : []),
+                    ...(fastest > 0 ? [["Fastest", `${fastest} ${fastest === 1 ? "day" : "days"}`] as [string, string]] : []),
+                  ]}
+                />
+              </div>
+            )
+          }
+        />
 
         {subcategories && subcategories.length > 0 && (
           <div className="border-b border-line bg-white sticky top-16 z-30">
@@ -142,14 +150,5 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       </main>
       <Footer />
     </>
-  );
-}
-
-function Tile({ label, value, tone }: { label: string; value: string; tone: string }) {
-  return (
-    <div className={`rounded-2xl p-3 sm:p-4 ${tone}`}>
-      <dd className="font-display text-2xl sm:text-4xl leading-none tabular-nums">{value}</dd>
-      <dt className="mt-2 text-xs font-medium opacity-85">{label}</dt>
-    </div>
   );
 }

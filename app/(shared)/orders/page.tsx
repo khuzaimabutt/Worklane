@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ShoppingBag } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Badge } from "@/components/ui/badge";
@@ -28,21 +29,16 @@ export default async function OrdersPage() {
 
   const { data: orders } = await sb
     .from("orders")
-    .select("*")
+    .select("*, gigs(title)")
     .eq("buyer_id", user.id)
     .order("created_at", { ascending: false });
 
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">My account</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Orders</h1>
-          <p className="text-sm text-ink-subtle mt-1">
-            {orders?.length ?? 0} total · most recent first
-          </p>
-        </header>
+      <main>
+        <PageHead width="max-w-6xl" title="Orders" lead={`${orders?.length ?? 0} total, most recent first.`} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         {!orders || orders.length === 0 ? (
           <div className="bg-white border border-line rounded-2xl p-12 text-center">
@@ -72,7 +68,7 @@ export default async function OrdersPage() {
                         </Badge>
                       </div>
                       <p className="font-medium text-ink truncate">
-                        {(o.package_snapshot as any)?.name ?? "Service"}
+                        {(o as any).gigs?.title ?? (o.package_snapshot as any)?.name ?? "Service"}
                       </p>
                       <p className="text-xs text-ink-subtle mt-0.5">Placed {formatDate(o.created_at)}</p>
                     </div>
@@ -88,6 +84,7 @@ export default async function OrdersPage() {
             })}
           </div>
         )}
+      </div>
       </main>
       <Footer />
     </>

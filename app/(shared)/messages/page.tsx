@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Send, Paperclip, Loader2, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
+import { Send, Loader2, MessageCircle, ChevronLeft } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
@@ -57,10 +58,26 @@ export default function MessagesPage() {
         .or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`)
         .order("last_message_at", { ascending: false, nullsFirst: false });
 
-      if (convs && convs.length > 0) {
-        const otherIds = convs.map((c) => (c.buyer_id === user.id ? c.seller_id : c.buyer_id));
+      let list = convs ?? [];
+      // "Contact" links arrive as /messages?with=<user id>: open that chat, creating it if needed.
+      const withId = new URLSearchParams(window.location.search).get("with");
+      let openId: string | null = null;
+      if (withId && withId !== user.id && /^[0-9a-f-]{36}$/i.test(withId)) {
+        let match = list.find((c) => c.buyer_id === withId || c.seller_id === withId);
+        if (!match) {
+          const { data: created } = await sb.from("conversations").insert({ buyer_id: user.id, seller_id: withId }).select().single();
+          if (created) {
+            list = [created, ...list];
+            match = created;
+          }
+        }
+        openId = match?.id ?? null;
+      }
+
+      if (list.length > 0) {
+        const otherIds = list.map((c) => (c.buyer_id === user.id ? c.seller_id : c.buyer_id));
         const { data: others } = await sb.from("users").select("id, full_name, avatar_url, username").in("id", otherIds);
-        const convosFull: Conversation[] = convs.map((c) => ({
+        const convosFull: Conversation[] = list.map((c) => ({
           ...c,
           other_user: others?.find((u) => u.id === (c.buyer_id === user.id ? c.seller_id : c.buyer_id)) || {
             id: "",
@@ -70,7 +87,9 @@ export default function MessagesPage() {
           },
         }));
         setConversations(convosFull);
-        setActive(convosFull[0]);
+        const opened = convosFull.find((c) => c.id === openId);
+        // On a phone the list comes first, unless a link asked for one chat.
+        setActive(opened ?? (window.innerWidth >= 640 ? convosFull[0] : null));
       }
       setLoading(false);
     })();
@@ -98,7 +117,7 @@ export default function MessagesPage() {
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "messages", filter: `conversation_id=eq.${active.id}` },
         (payload) => {
-          setMessages((prev) => [...prev, payload.new as Message]);
+          setMessages((prev) => (prev.some((m) => m.id === (payload.new as Message).id) ? prev : [...prev, payload.new as Message]));
           setTimeout(() => {
             const el = scrollRef.current;
             if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
@@ -117,19 +136,26 @@ export default function MessagesPage() {
   }, [messages]);
 
   async function sendMessage() {
-    if (!input.trim() || !active || !userId) return;
-    const sb = createClient();
-    await sb.from("messages").insert({
-      conversation_id: active.id,
-      sender_id: userId,
-      content: input.trim(),
-      message_type: "text",
-    });
-    await sb.from("conversations").update({
-      last_message_at: new Date().toISOString(),
-      last_message_preview: input.trim().slice(0, 80),
-    }).eq("id", active.id);
+    const text = input.trim();
+    if (!text || !active || !userId) return;
     setInput("");
+    const sb = createClient();
+    const { data, error } = await sb
+      .from("messages")
+      .insert({ conversation_id: active.id, sender_id: userId, content: text, message_type: "text" })
+      .select()
+      .single();
+    if (error || !data) {
+      setInput(text);
+      toast.error("Message not sent. Try again.");
+      return;
+    }
+    setMessages((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, data as Message]));
+    const unread = active.buyer_id === userId ? "seller_unread_count" : "buyer_unread_count";
+    await sb
+      .from("conversations")
+      .update({ last_message_at: new Date().toISOString(), last_message_preview: text.slice(0, 80), [unread]: (active[unread] ?? 0) + 1 })
+      .eq("id", active.id);
   }
 
   if (loading) {
@@ -146,9 +172,9 @@ export default function MessagesPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <main className="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 py-6">
         <div className="bg-white border border-line rounded-2xl flex h-[calc(100vh-9rem)] overflow-hidden shadow-card">
-          <aside className="w-80 border-r border-line flex flex-col">
+          <aside className={cn("w-full sm:w-80 border-r border-line flex-col shrink-0", active ? "hidden sm:flex" : "flex")}>
             <div className="px-5 h-16 flex items-center border-b border-line">
               <h2 className="font-heading text-lg text-ink">Messages</h2>
               {conversations.length > 0 && (
@@ -232,10 +258,13 @@ export default function MessagesPage() {
             </div>
           </aside>
 
-          <section className="flex-1 flex flex-col min-w-0">
+          <section className={cn("flex-1 flex-col min-w-0", active ? "flex" : "hidden sm:flex")}>
             {active ? (
               <>
-                <header className="border-b border-line px-5 h-16 flex items-center gap-3">
+                <header className="border-b border-line px-3 sm:px-5 h-16 flex items-center gap-3">
+                  <button type="button" onClick={() => setActive(null)} className="sm:hidden -mr-1 p-1 text-ink-muted" aria-label="Back to conversations">
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
                   <Avatar className="w-9 h-9 shrink-0 border border-line">
                     {active.other_user.avatar_url && <AvatarImage src={active.other_user.avatar_url} />}
                     <AvatarFallback className="text-xs bg-canvas-subtle text-ink-muted">
@@ -273,12 +302,6 @@ export default function MessagesPage() {
                   )}
                 </div>
                 <div className="border-t border-line p-3 flex items-center gap-2 bg-white">
-                  <button
-                    className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-md text-ink-muted hover:bg-canvas-subtle hover:text-ink transition-colors"
-                    aria-label="Attach"
-                  >
-                    <Paperclip className="w-4 h-4" />
-                  </button>
                   <Input
                     className="min-w-0 flex-1"
                     value={input}

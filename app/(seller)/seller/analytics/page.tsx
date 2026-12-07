@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { TrendingUp } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { createClient } from "@/lib/supabase/server";
@@ -43,12 +44,9 @@ export default async function SellerAnalyticsPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Seller</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Analytics</h1>
-          <p className="text-sm text-ink-subtle mt-1">Performance across the last 30 days.</p>
-        </header>
+      <main>
+        <PageHead width="max-w-6xl" title="Analytics" lead="How your services performed over the last 30 days." />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         <section className="bg-white border border-line rounded-2xl p-6 sm:p-7 mb-6">
           <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
@@ -105,6 +103,7 @@ export default async function SellerAnalyticsPage() {
             </div>
           )}
         </section>
+      </div>
       </main>
       <Footer />
     </>

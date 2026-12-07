@@ -1,3 +1,4 @@
+import { safeHtml } from "@/lib/utils/safe-html";
 import { fixThumb } from "@/lib/thumb";
 import Link from "next/link";
 import Image from "next/image";
@@ -71,7 +72,7 @@ export default async function AdminGigsReviewPage() {
                 </div>
                 <div
                   className="px-5 sm:px-6 pb-4 text-sm text-ink-muted leading-relaxed line-clamp-3"
-                  dangerouslySetInnerHTML={{ __html: g.description.slice(0, 360) }}
+                  dangerouslySetInnerHTML={{ __html: safeHtml(g.description.slice(0, 360)) }}
                 />
                 <div className="px-5 sm:px-6 py-4 border-t border-line bg-canvas-subtle">
                   <GigReviewActions gigId={g.id} />

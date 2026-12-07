@@ -39,6 +39,7 @@ export default function ReviewPage({ params }: { params: { id: string } }) {
     if (res.ok) {
       toast.success("Review posted!");
       router.push(`/order/${id}`);
+      router.refresh();
     } else {
       toast.error("Failed to post review");
     }

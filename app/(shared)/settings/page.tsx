@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2, AtSign, AlertTriangle, Mail } from "lucide-react";
 import Link from "next/link";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -58,11 +59,9 @@ export default function SettingsPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">Account</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Settings</h1>
-        </header>
+      <main>
+        <PageHead width="max-w-4xl" title="Settings" lead="Your public profile and account preferences." />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
 
         <Tabs defaultValue="profile">
           <TabsList className="mb-6">
@@ -196,6 +195,7 @@ export default function SettingsPage() {
             </Section>
           </TabsContent>
         </Tabs>
+      </div>
       </main>
       <Footer />
     </>

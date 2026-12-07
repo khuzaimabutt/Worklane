@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Package, MessageCircle, Heart, ShoppingBag } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -33,7 +34,7 @@ export default async function DashboardPage() {
       sb.from("orders").select("id", { count: "exact", head: true }).eq("buyer_id", user.id).eq("status", "completed"),
       sb.from("orders").select("buyer_total_paid").eq("buyer_id", user.id).eq("status", "completed"),
       sb.from("favorites").select("id", { count: "exact", head: true }).eq("user_id", user.id),
-      sb.from("orders").select("*").eq("buyer_id", user.id).order("created_at", { ascending: false }).limit(6),
+      sb.from("orders").select("*, gigs(title)").eq("buyer_id", user.id).order("created_at", { ascending: false }).limit(6),
     ]);
 
   const totalSpent = (spentRows ?? []).reduce((sum, o) => sum + Number(o.buyer_total_paid), 0);
@@ -41,28 +42,9 @@ export default async function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <header className="flex items-center gap-4 mb-8">
-          <Avatar className="w-14 h-14 shrink-0 border border-line">
-            {user.avatar_url && <AvatarImage src={user.avatar_url} />}
-            <AvatarFallback className="bg-canvas-subtle text-ink-muted">
-              {initials(user.full_name)}
-            </AvatarFallback>
-          </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-0.5">Dashboard</p>
-            <h1 className="font-heading text-2xl sm:text-3xl text-ink truncate">
-              Welcome back, {user.full_name.split(" ")[0]}
-            </h1>
-          </div>
-          <Link
-            href="/search"
-            className="hidden sm:inline-flex h-10 px-4 items-center gap-2 rounded-md bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors shrink-0"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            Browse services
-          </Link>
-        </header>
+      <main>
+        <PageHead width="max-w-6xl" title={`Welcome back, ${user.full_name.split(" ")[0]}`} lead="Your orders, spending and saved services." aside={<Link href="/search" className="inline-flex h-11 px-5 items-center gap-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors"><ShoppingBag className="w-4 h-4" />Browse services</Link>} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           <StatCard label="Active orders" value={activeOrders?.toString() ?? "0"} icon={<Package className="w-4 h-4" />} />
@@ -108,7 +90,7 @@ export default async function DashboardPage() {
                         </Badge>
                       </div>
                       <p className="font-medium text-ink truncate">
-                        {(o.package_snapshot as any)?.name ?? "Service"}
+                        {(o as any).gigs?.title ?? (o.package_snapshot as any)?.name ?? "Service"}
                       </p>
                       <p className="text-xs text-ink-subtle mt-0.5">Placed {formatDate(o.created_at)}</p>
                     </div>
@@ -124,6 +106,7 @@ export default async function DashboardPage() {
             })}
           </div>
         )}
+      </div>
       </main>
       <Footer />
     </>

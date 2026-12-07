@@ -12,10 +12,12 @@ export function OrderCard({
   gigId,
   packages,
   extras,
+  sellerId,
 }: {
   gigId: string;
   packages: GigPackage[];
   extras: GigExtra[];
+  sellerId: string;
 }) {
   const [pkgType, setPkgType] = useState<string>(packages[0]?.package_type ?? "basic");
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
@@ -30,7 +32,8 @@ export function OrderCard({
   const orderUrl = `/checkout?gig=${gigId}&pkg=${currentPkg?.id}&extras=${selectedExtras.join(",")}`;
 
   return (
-    <div className="bg-white border border-line rounded-2xl overflow-hidden shadow-card">
+    <div className="relative bg-white shadow-card-hover">
+      <span className="tape -top-3 -left-3 z-10 -rotate-[28deg]" aria-hidden />
       <div role="tablist" aria-label="Package tiers" className="relative flex border-b border-line bg-canvas-subtle">
         {packages.length > 0 && (
           <span
@@ -154,7 +157,7 @@ export function OrderCard({
         </div>
       )}
 
-      <div className="border-t border-line p-5 space-y-1.5 text-sm">
+      <div className="border-t border-dashed border-ink/30 p-5 space-y-1.5 font-mono text-sm">
         <div className="flex justify-between text-ink-muted">
           <span>Package</span>
           <span className="tabular-nums">{formatMoney(pricing.gigBasePrice)}</span>
@@ -187,9 +190,11 @@ export function OrderCard({
             Continue ({formatMoney(pricing.buyerTotalPaid)})
           </Button>
         </Link>
-        <Button variant="secondary" className="w-full">
-          Contact seller
-        </Button>
+        <Link href={`/messages?with=${sellerId}`} className="block">
+          <Button variant="secondary" className="w-full">
+            Contact seller
+          </Button>
+        </Link>
       </div>
     </div>
   );

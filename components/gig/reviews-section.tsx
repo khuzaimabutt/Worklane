@@ -1,91 +1,73 @@
 "use client";
 import { useState } from "react";
 import { RatingStars } from "@/components/ui/rating-stars";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { fromNow, initials } from "@/lib/utils/format";
 import type { Review } from "@/types/database.types";
 
+export type ReviewAuthor = { id: string; full_name: string; avatar_url: string | null };
+
 export function ReviewsSection({
   reviews,
+  authors = [],
   averageRating,
-  totalReviews,
 }: {
   reviews: Review[];
+  authors?: ReviewAuthor[];
+  /** The listing's stored rating, shown only while nobody has written a review. */
   averageRating: number;
-  totalReviews: number;
 }) {
   const [visible, setVisible] = useState(5);
-
-  const ratingBuckets = [5, 4, 3, 2, 1].map((star) => {
-    const count = reviews.filter((r) => r.overall_rating === star).length;
-    const pct = reviews.length ? (count / reviews.length) * 100 : 0;
-    return { star, count, pct };
-  });
+  const count = reviews.length;
+  const average = count ? reviews.reduce((s, r) => s + r.overall_rating, 0) / count : averageRating;
 
   return (
-    <div className="border-t border-neutral-200 pt-6">
-      <h2 className="font-heading text-2xl mb-4">Reviews</h2>
+    <section className="border-t border-dashed border-ink/25 pt-8">
+      <h2 className="font-heading text-3xl mb-4">Reviews</h2>
 
-      <div className="grid md:grid-cols-2 gap-6 mb-6">
+      <div className="mb-6 flex items-center gap-4">
+        <p className="font-heading text-6xl leading-none">{average.toFixed(1)}</p>
         <div>
-          <div className="flex items-baseline gap-2 mb-2">
-            <p className="font-heading text-5xl">{averageRating.toFixed(1)}</p>
-            <div>
-              <RatingStars value={averageRating} size={18} />
-              <p className="text-xs text-neutral-500">{totalReviews} reviews</p>
-            </div>
-          </div>
-        </div>
-        <div className="space-y-1">
-          {ratingBuckets.map((b) => (
-            <div key={b.star} className="flex items-center gap-2 text-xs">
-              <span className="w-6">{b.star}★</span>
-              <div className="flex-1 h-2 bg-neutral-100 rounded-full overflow-hidden">
-                <div className="h-full bg-warning" style={{ width: `${b.pct}%` }} />
-              </div>
-              <span className="w-8 text-right text-neutral-500">{b.count}</span>
-            </div>
-          ))}
+          <RatingStars value={average} size={18} />
+          <p className="mt-1 text-sm text-ink-muted">
+            {count ? `${count} written ${count === 1 ? "review" : "reviews"}` : "Sample rating. Written reviews appear here after a completed order."}
+          </p>
         </div>
       </div>
 
-      {reviews.length === 0 ? (
-        <p className="text-neutral-500 text-sm">No reviews yet.</p>
-      ) : (
-        <div className="space-y-4">
-          {reviews.slice(0, visible).map((r) => (
-            <div key={r.id} className="border-b border-neutral-100 pb-4">
-              <div className="flex items-center gap-3 mb-2">
-                <Avatar className="w-8 h-8 shrink-0">
-                  <AvatarFallback className="text-xs">U</AvatarFallback>
+      <div className="space-y-4">
+        {reviews.slice(0, visible).map((r) => {
+          const author = authors.find((a) => a.id === r.buyer_id);
+          const name = author?.full_name ?? "Buyer";
+          return (
+            <article key={r.id} className="border border-line bg-white p-5">
+              <div className="flex items-center gap-3 mb-3">
+                <Avatar className="w-9 h-9 shrink-0">
+                  {author?.avatar_url && <AvatarImage src={author.avatar_url} />}
+                  <AvatarFallback className="text-xs">{initials(name)}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium truncate">Buyer</p>
-                  <p className="text-xs text-neutral-500">{fromNow(r.created_at)}</p>
+                  <p className="text-sm font-semibold truncate">{name}</p>
+                  <p className="text-xs text-ink-subtle" suppressHydrationWarning>{fromNow(r.created_at)}</p>
                 </div>
-                <div className="shrink-0">
-                  <RatingStars value={r.overall_rating} size={12} />
-                </div>
+                <RatingStars value={r.overall_rating} size={13} />
               </div>
-              <p className="text-sm text-neutral-700">{r.review_text}</p>
+              <p className="text-sm leading-relaxed text-ink">{r.review_text}</p>
               {r.seller_response && (
-                <div className="mt-3 pl-4 border-l-2 border-neutral-200">
-                  <p className="text-xs font-medium text-neutral-500 mb-1">Seller&apos;s response</p>
-                  <p className="text-sm text-neutral-700">{r.seller_response}</p>
+                <div className="mt-3 border-l-2 border-line-strong pl-4">
+                  <p className="mb-1 text-xs font-medium text-ink-subtle">Seller&apos;s reply</p>
+                  <p className="text-sm text-ink-muted">{r.seller_response}</p>
                 </div>
               )}
-            </div>
-          ))}
-          {visible < reviews.length && (
-            <button
-              onClick={() => setVisible(reviews.length)}
-              className="text-sm text-brand-primary hover:underline"
-            >
-              Show all {reviews.length} reviews
-            </button>
-          )}
-        </div>
-      )}
-    </div>
+            </article>
+          );
+        })}
+        {visible < count && (
+          <button onClick={() => setVisible(count)} className="text-sm font-semibold text-brand-primary underline underline-offset-4">
+            Show all {count} reviews
+          </button>
+        )}
+      </div>
+    </section>
   );
 }

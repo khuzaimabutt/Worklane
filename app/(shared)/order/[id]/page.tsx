@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { MessageCircle, ChevronLeft } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -39,50 +40,46 @@ export default async function OrderDetailPage({ params }: { params: { id: string
     .single();
 
   const packageName = (order.package_snapshot as { name?: string } | null)?.name ?? "Order";
+  const [{ data: gig }, { data: review }] = await Promise.all([
+    sb.from("gigs").select("title").eq("id", order.gig_id).single(),
+    sb.from("reviews").select("id").eq("order_id", order.id).maybeSingle(),
+  ]);
 
   return (
     <>
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <Link
-          href={isBuyer ? "/dashboard" : "/seller/orders"}
-          className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink mb-4 transition-colors"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          {isBuyer ? "Back to dashboard" : "Back to orders"}
-        </Link>
-
-        <header className="flex items-start justify-between mb-6 flex-wrap gap-4">
-          <div className="min-w-0">
-            <p className="font-mono text-2xs text-ink-subtle mb-1">{order.order_number}</p>
-            <h1 className="font-heading text-2xl sm:text-3xl text-ink mb-3 text-balance">{packageName}</h1>
-            {other && (
-              <div className="flex items-center gap-2.5">
+      <main>
+        <PageHead
+          width="max-w-6xl"
+          crumbs={[{ label: isBuyer ? "Dashboard" : "Orders", href: isBuyer ? "/dashboard" : "/seller/orders" }, { label: order.order_number }]}
+          title={gig?.title ?? packageName}
+          lead={
+            other && (
+              <span className="inline-flex flex-wrap items-center gap-2.5">
                 <Avatar className="w-7 h-7 border border-line">
                   {other.avatar_url && <AvatarImage src={other.avatar_url} />}
-                  <AvatarFallback className="text-2xs bg-canvas-subtle text-ink-muted">
-                    {initials(other.full_name)}
-                  </AvatarFallback>
+                  <AvatarFallback className="text-2xs bg-canvas-subtle text-ink-muted">{initials(other.full_name)}</AvatarFallback>
                 </Avatar>
-                <span className="text-sm text-ink-muted">
-                  {isBuyer ? "Seller " : "Buyer "}
-                  <Link href={`/seller/${other.username}`} className="font-semibold text-ink hover:underline">
-                    {other.full_name}
-                  </Link>
-                </span>
-              </div>
-            )}
-          </div>
-          <Badge variant={STATUS_VARIANT[order.status] ?? "secondary"} className="capitalize shrink-0">
-            {order.status.replace(/_/g, " ")}
-          </Badge>
-        </header>
+                {isBuyer ? "Seller" : "Buyer"}
+                {isBuyer ? (
+                  <Link href={`/seller/${other.username}`} className="font-semibold text-ink hover:underline">{other.full_name}</Link>
+                ) : (
+                  <span className="font-semibold text-ink">{other.full_name}</span>
+                )}
+                <Badge variant={STATUS_VARIANT[order.status] ?? "secondary"} className="capitalize">
+                  {order.status.replace(/_/g, " ")}
+                </Badge>
+              </span>
+            )
+          }
+        />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
         <OrderTimeline status={order.status} delivered={order.delivered_at} completed={order.completed_at} />
 
         <div className="grid lg:grid-cols-3 gap-6 mt-8">
           <div className="lg:col-span-2">
-            <OrderActions order={order} isBuyer={isBuyer} />
+            <OrderActions order={order} isBuyer={isBuyer} reviewed={Boolean(review)} />
           </div>
           <aside className="bg-white border border-line rounded-2xl h-fit overflow-hidden">
             <div className="px-5 py-4 border-b border-line bg-canvas-subtle">
@@ -99,7 +96,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
             </dl>
             <div className="px-5 py-3 border-t border-line bg-canvas-subtle">
               <Link
-                href="/messages"
+                href={`/messages?with=${otherId}`}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-primary-dark hover:underline"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -107,6 +104,7 @@ export default async function OrderDetailPage({ params }: { params: { id: string
               </Link>
             </div>
           </aside>
+        </div>
         </div>
       </main>
       <Footer />

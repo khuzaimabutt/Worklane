@@ -36,7 +36,7 @@ export function CountdownTimer({ to, className, prefix }: CountdownProps) {
   if (d.minutes > 0 || parts.length === 0) parts.push(`${d.minutes}m`);
 
   return (
-    <span className={cn("font-mono tabular-nums", className)}>
+    <span className={cn("font-mono tabular-nums", className)} suppressHydrationWarning>
       {prefix} {parts.join(" ")}
     </span>
   );

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Heart, Search as SearchIcon } from "lucide-react";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, type GigCardData } from "@/components/gig/gig-card";
@@ -81,16 +82,9 @@ export default async function FavoritesPage() {
   return (
     <>
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <header className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-1">My account</p>
-          <h1 className="font-heading text-2xl sm:text-3xl text-ink">Saved gigs</h1>
-          <p className="text-sm text-ink-subtle mt-1">
-            {gigs.length === 0
-              ? "Tap the heart on any gig to save it for later."
-              : `${gigs.length} ${gigs.length === 1 ? "gig" : "gigs"} saved`}
-          </p>
-        </header>
+      <main>
+        <PageHead title="Saved services" lead={gigs.length === 0 ? "Press the heart on any service to keep it here." : `${gigs.length} saved.`} />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
         {gigs.length === 0 ? (
           <div className="bg-white border border-line rounded-2xl p-12 text-center">
@@ -113,6 +107,7 @@ export default async function FavoritesPage() {
             ))}
           </div>
         )}
+      </div>
       </main>
       <Footer />
     </>

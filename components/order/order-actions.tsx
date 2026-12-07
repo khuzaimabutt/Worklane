@@ -1,4 +1,5 @@
 "use client";
+import { safeLink } from "@/lib/utils/safe-link";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,7 +11,15 @@ import { CountdownTimer } from "@/components/ui/countdown-timer";
 import { toast } from "sonner";
 import type { Order } from "@/types/database.types";
 
-export function OrderActions({ order, isBuyer }: { order: Order; isBuyer: boolean }) {
+export function OrderActions({
+  order,
+  isBuyer,
+  reviewed = false,
+}: {
+  order: Order;
+  isBuyer: boolean;
+  reviewed?: boolean;
+}) {
   const router = useRouter();
   const [loading, setLoading] = useState<string | null>(null);
   const [deliveryMsg, setDeliveryMsg] = useState("");
@@ -90,7 +99,7 @@ export function OrderActions({ order, isBuyer }: { order: Order; isBuyer: boolea
         {order.delivery_files && order.delivery_files.length > 0 && (
           <div className="space-y-2">
             {order.delivery_files.map((url, i) => (
-              <a key={i} href={url} className="flex items-center gap-2 text-sm text-brand-primary hover:underline">
+              <a key={i} href={safeLink(url)} rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-brand-primary hover:underline">
                 <FileText className="w-4 h-4" /> Delivery file {i + 1} <Download className="w-3 h-3" />
               </a>
             ))}
@@ -120,7 +129,8 @@ export function OrderActions({ order, isBuyer }: { order: Order; isBuyer: boolea
         </div>
         {order.auto_complete_at && (
           <p className="text-xs text-neutral-500">
-            Auto-completes on {new Date(order.auto_complete_at).toLocaleDateString()} if no action.
+            Auto-completes on{" "}
+            {new Date(order.auto_complete_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} if no action.
           </p>
         )}
       </div>
@@ -134,7 +144,11 @@ export function OrderActions({ order, isBuyer }: { order: Order; isBuyer: boolea
         <div className="flex gap-2 flex-wrap">
           {isBuyer && (
             <>
-              <Link href={`/order/${order.id}/review`}><Button variant="cta">Leave a Review</Button></Link>
+              {reviewed ? (
+                <span className="self-center text-sm text-ink-muted">You reviewed this order.</span>
+              ) : (
+                <Link href={`/order/${order.id}/review`}><Button variant="cta">Leave a Review</Button></Link>
+              )}
               <Link href={`/order/${order.id}/tip`}><Button variant="secondary">Send a Tip</Button></Link>
             </>
           )}

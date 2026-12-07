@@ -42,5 +42,14 @@ export async function POST(request: NextRequest) {
     }).eq("id", order.gig_id);
   }
 
+  const { data: bySeller } = await admin.from("reviews").select("overall_rating").eq("seller_id", order.seller_id);
+  if (bySeller && bySeller.length > 0) {
+    const avg = bySeller.reduce((s, r) => s + r.overall_rating, 0) / bySeller.length;
+    await admin.from("seller_profiles").update({
+      average_rating: Math.round(avg * 100) / 100,
+      total_reviews_received: bySeller.length,
+    }).eq("user_id", order.seller_id);
+  }
+
   return NextResponse.json({ success: true });
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GigCard, type GigCardData } from "@/components/gig/gig-card";
@@ -195,48 +196,37 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       <Navbar />
       {offline && <SampleNotice />}
       <main>
-        <section className="relative bg-brand-primary text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pt-10 sm:pb-16">
-            <p className="eyebrow !text-white/80 mb-3">
-              <span className="w-6 h-px bg-white/70" aria-hidden />
-              Search
-            </p>
-            <h1 className="font-heading text-3xl sm:text-5xl !text-white text-balance leading-[1.05] mb-2">
-              {q ? `Results for "${q}"` : "Browse all services"}
-            </h1>
-            <p className="text-sm sm:text-base text-white/80 mb-6">
-              {gigs.length} {gigs.length === 1 ? "service" : "services"} available
+        <PageHead
+          title={q ? `Results for "${q}"` : "Browse all services"}
+          lead={
+            <>
+              {gigs.length} {gigs.length === 1 ? "service" : "services"} with the price and delivery time up front.
               {activeCount > 0 && (
                 <>
-                  {" · "}
-                  <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="underline underline-offset-4 hover:text-white">
+                  {" "}
+                  <Link href={`/search${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="underline underline-offset-4">
                     Clear all filters
                   </Link>
                 </>
               )}
-            </p>
-            <div className="max-w-2xl">
-              <SearchAutocomplete size="lg" initialQuery={q} placeholder="Try landing page, logo or chatbot" />
-            </div>
-            {cats.length > 0 && (
-              <ul className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto sm:flex-wrap scrollbar-hide snap-x" aria-label="Categories">
-                {cats.map((c) => (
-                  <li key={c.id} className="shrink-0 snap-start">
-                    <Link
-                      href={`/category/${c.slug}`}
-                      className="inline-flex h-9 items-center rounded-full border border-white/30 bg-white/10 px-4 text-sm font-medium text-white hover:bg-white hover:text-ink transition-colors"
-                    >
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+            </>
+          }
+        >
+          <div className="mt-6 max-w-2xl">
+            <SearchAutocomplete size="lg" initialQuery={q} placeholder="Try landing page, logo or chatbot" />
           </div>
-          <svg className="absolute bottom-0 left-0 w-full h-6 sm:h-10 text-canvas" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
-            <path d="M0 10 Q50 -4 100 10 Z" fill="currentColor" />
-          </svg>
-        </section>
+          {cats.length > 0 && (
+            <ul className="-mx-4 mt-4 flex snap-x gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Categories">
+              {cats.map((c) => (
+                <li key={c.id} className="shrink-0 snap-start">
+                  <Link href={`/category/${c.slug}`} className="inline-flex h-9 items-center rounded-full border border-ink/20 bg-white px-4 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </PageHead>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="grid min-w-0 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-8">
