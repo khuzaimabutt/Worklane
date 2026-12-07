@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { isSupabaseConfigured, isSupabaseUp } from "@/lib/offline/health";
 import { hasSessionCookie } from "@/lib/offline/session";
+import { isOwnerAdmin } from "@/lib/utils/access";
 
 // Note: /seller/[username] is PUBLIC; only /seller/{dashboard,gigs,orders,earnings,analytics,stripe} are protected.
 const AUTH_REQUIRED_EXACT = [
@@ -62,7 +63,7 @@ export async function middleware(request: NextRequest) {
   if (ADMIN_REQUIRED.some((p) => pathname.startsWith(p))) {
     if (!user) return NextResponse.rewrite(new URL("/404", request.url));
     const { data } = await supabase.from("users").select("is_admin").eq("id", user.id).single();
-    if (!data?.is_admin) return NextResponse.rewrite(new URL("/404", request.url));
+    if (!isOwnerAdmin(user.email, data?.is_admin, process.env.ADMIN_EMAILS)) return NextResponse.rewrite(new URL("/404", request.url));
   }
 
   if (isAuthRequired(pathname) && !user) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHead } from "@/components/layout/page-head";
@@ -39,6 +39,15 @@ export default function CreateGigPage() {
   const [step, setStep] = useState(1);
   const [title, setTitle] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    createClient()
+      .from("categories")
+      .select("id, name")
+      .is("parent_id", null)
+      .order("name")
+      .then(({ data }) => setCategories(data ?? []));
+  }, []);
   const [tags, setTags] = useState<string[]>([]);
   const [packages, setPackages] = useState<PackageDraft[]>(DEFAULT_PACKAGES);
   const [description, setDescription] = useState("");
@@ -62,7 +71,7 @@ export default function CreateGigPage() {
       .from("gigs")
       .insert({
         seller_id: user.id,
-        category_id: categoryId || "11111111-1111-1111-1111-111111111111",
+        category_id: categoryId,
         title,
         slug,
         description,
@@ -90,6 +99,7 @@ export default function CreateGigPage() {
 
   const checks = {
     title: title.length >= 10,
+    category: Boolean(categoryId),
     tags: tags.length > 0,
     pricing: packages.every((p) => p.price >= 5),
     description: description.length >= 120,
@@ -136,6 +146,14 @@ export default function CreateGigPage() {
                   maxLength={80}
                   placeholder="I will build a professional Bubble.io MVP"
                 />
+              </Field>
+              <Field label="Category" hint="where buyers will find it">
+                <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="input-base">
+                  <option value="">Choose a category</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                  ))}
+                </select>
               </Field>
               <Field label="Tags" hint={`${tags.length}/5`}>
                 <TagInput value={tags} onChange={setTags} max={5} />
@@ -233,6 +251,7 @@ export default function CreateGigPage() {
               <h2 className="font-heading text-lg text-ink">Review &amp; publish</h2>
               <ul className="space-y-2">
                 <Checkrow label="Title is at least 10 characters" ok={checks.title} />
+                <Checkrow label="Category chosen" ok={checks.category} />
                 <Checkrow label="At least one tag added" ok={checks.tags} />
                 <Checkrow label="All 3 packages priced ($5 min)" ok={checks.pricing} />
                 <Checkrow label="Description is 120+ characters" ok={checks.description} />

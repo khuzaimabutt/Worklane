@@ -57,8 +57,6 @@ export default function BecomeSellerPage() {
       tagline,
       description: bio,
       skills,
-      seller_level: "new_seller",
-      stripe_onboarding_complete: false,
     });
   }
 

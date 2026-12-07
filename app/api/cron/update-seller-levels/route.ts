@@ -1,3 +1,4 @@
+import { isCronCall } from "@/lib/utils/access";
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { calculateLevel } from "@/lib/utils/seller-levels";
@@ -5,7 +6,7 @@ import { getPlatformSettings } from "@/lib/supabase/settings";
 
 export async function GET(request: NextRequest) {
   const auth = request.headers.get("authorization");
-  if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronCall(auth, process.env.CRON_SECRET)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const sb = createAdminClient();

@@ -1,3 +1,4 @@
+import { isOwnerAdmin } from "@/lib/utils/access";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -8,7 +9,7 @@ export async function PUT(_req: NextRequest, { params }: { params: { id: string 
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { data: me } = await sb.from("users").select("is_admin").eq("id", user.id).single();
-  if (!me?.is_admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwnerAdmin(user.email, me?.is_admin, process.env.ADMIN_EMAILS)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const admin = createAdminClient();
   const { data: gig } = await admin.from("gigs").select("*, users!gigs_seller_id_fkey(email, full_name)").eq("id", params.id).single();

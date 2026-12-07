@@ -16,14 +16,25 @@ interface ImageUploadProps {
   className?: string;
 }
 
+async function shrink(file: File): Promise<string> {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 900 / image.width);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.75);
+}
+
 export function ImageUpload({ value, onChange, multiple = false, max = 5, uploadFn, className }: ImageUploadProps) {
   const urls = Array.isArray(value) ? value : value ? [value] : [];
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
     if (!uploadFn) {
-      // Demo mode: use object URLs so the UI works without Supabase
-      const objectUrls = acceptedFiles.map((f) => URL.createObjectURL(f));
-      onChange(multiple ? [...urls, ...objectUrls].slice(0, max) : [objectUrls[0]]);
+      // No file storage in this demo: keep a small copy of the picture with the listing itself,
+      // so it still shows for everyone else.
+      const small = await Promise.all(acceptedFiles.map(shrink));
+      onChange(multiple ? [...urls, ...small].slice(0, max) : [small[0]]);
       return;
     }
     const uploaded = await Promise.all(acceptedFiles.map(uploadFn));
@@ -51,7 +62,7 @@ export function ImageUpload({ value, onChange, multiple = false, max = 5, upload
           <input {...getInputProps()} />
           <Upload className="w-8 h-8 mx-auto text-neutral-400 mb-2" />
           <p className="text-sm text-neutral-700 font-medium">Drag & drop or click to upload</p>
-          <p className="text-xs text-neutral-500 mt-1">PNG, JPG up to 10MB</p>
+          <p className="text-xs text-neutral-500 mt-1">PNG, JPG or WebP. Large pictures are scaled down.</p>
         </div>
       )}
       {urls.length > 0 && (
