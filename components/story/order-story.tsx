@@ -6,11 +6,11 @@ import { Receipt } from "./receipt";
 import { Stage, type StepNo } from "./stage";
 
 const STEPS: { n: StepNo; kicker: string; title: string; text: string; needs?: Phase }[] = [
-  { n: 1, kicker: "The brief", title: "Sana needs a website before Eid.", text: "She runs a small bakery. You are going to hire someone for her. Scroll to begin." },
-  { n: 2, kicker: "The match", title: "Pick a package, not a guess.", text: "Choose one. The price and delivery date print on your receipt." },
-  { n: 3, kicker: "The deal", title: "Your money waits in escrow.", text: "Accept the offer. Bilal can see the money is there, but cannot touch it yet.", needs: "offered" },
-  { n: 4, kicker: "The work", title: "Bilal ships early.", text: "Progress, messages and files stay inside the order.", needs: "held" },
-  { n: 5, kicker: "The handover", title: "Happy? Release it.", text: "Only you can release the money.", needs: "delivered" },
+  { n: 1, kicker: "Scope", title: "Start with a clear scope.", text: "A sample order for a business website. Scroll through it as the buyer." },
+  { n: 2, kicker: "Package", title: "Pick a package, not a guess.", text: "Choose one. The price and delivery date go straight onto your receipt." },
+  { n: 3, kicker: "Escrow", title: "Your money waits in escrow.", text: "Accept the offer. The seller can see the funds but cannot touch them yet.", needs: "offered" },
+  { n: 4, kicker: "Delivery", title: "Track the work in one place.", text: "Progress, messages and files stay inside the order.", needs: "held" },
+  { n: 5, kicker: "Approval", title: "Approve, then release.", text: "Only you can release the payment.", needs: "delivered" },
 ];
 
 /** One coloured sheet of paper per step, behind the stage. */
@@ -58,10 +58,10 @@ export function OrderStory() {
   };
 
   return (
-    <section id="make-an-order" aria-labelledby="story-title" className="paper scroll-mt-16">
+    <section id="make-an-order" aria-labelledby="story-title" className="paper scroll-mt-16 overflow-x-clip">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-24">
         <h2 id="story-title" className="font-heading text-4xl text-ink sm:text-6xl">
-          Make one order happen. <em className="italic">You are the client.</em>
+          See how an order works. <em className="italic">Try it yourself.</em>
         </h2>
       </div>
 

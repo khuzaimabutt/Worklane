@@ -20,7 +20,7 @@ export function Receipt({ story, live = true }: { story: Story; live?: boolean }
         </motion.span>
       )}
       <p className="text-center text-sm font-bold uppercase tracking-[0.2em]">Worklane</p>
-      <p className="mb-3 border-b border-dashed border-ink/30 pb-2 text-center text-ink-muted">Order for Sana&apos;s Bakery</p>
+      <p className="mb-3 border-b border-dashed border-ink/30 pb-2 text-center text-ink-muted">Order: business website</p>
       <ul data-receipt aria-live={live ? "polite" : "off"} className="min-h-[9.5rem]">
         {lines.length === 0 && <li className="text-ink-muted">Pick a package to start.</li>}
         {lines.map((l) => (

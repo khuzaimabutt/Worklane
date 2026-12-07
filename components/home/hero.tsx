@@ -39,7 +39,7 @@ export function Hero() {
             href="#make-an-order"
             className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white rise rise-3 lg:hidden"
           >
-            Or hire someone for Sana, our demo baker <ArrowDown className="h-4 w-4" aria-hidden />
+            Or walk through a sample order <ArrowDown className="h-4 w-4" aria-hidden />
           </Link>
         </div>
         <div className="hidden lg:block [@media(max-height:760px)]:[zoom:0.82]">

@@ -39,5 +39,5 @@ test("receipt prints escrow and release only when they happen", () => {
   const held = reduce(offered, { type: "accept" });
   assert.ok(lines(held).includes("Held in escrow $211.00"));
   assert.ok(!lines(held).some((l) => l.startsWith("Released")));
-  assert.ok(lines(run(...full)).includes("Released to Bilal $160.00"));
+  assert.ok(lines(run(...full)).includes("Released to seller $160.00"));
 });

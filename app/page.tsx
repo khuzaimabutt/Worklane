@@ -27,7 +27,7 @@ export default async function HomePage() {
         {categories.length > 0 && (
           <section id="categories" className="scroll-mt-20 py-16 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
-              <SectionHead title="Find your Bilal" link={{ href: "/search", label: "Browse all services" }} />
+              <SectionHead title="Browse by category" link={{ href: "/search", label: "Browse all services" }} />
               <CategoryIndex categories={categories} />
             </div>
           </section>

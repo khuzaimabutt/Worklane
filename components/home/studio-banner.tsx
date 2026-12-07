@@ -12,7 +12,7 @@ export function StudioBanner() {
         <h2 className="font-heading !text-white text-5xl leading-[0.98] sm:text-7xl">
           Package your skills.
           <br />
-          <em className="italic">Be someone&apos;s Bilal.</em>
+          <em className="italic">Sell on your terms.</em>
         </h2>
         <p className="mx-auto mt-4 max-w-md text-white/85">Publish three tiers and answer buyers in chat. Payouts are simulated in this demo.</p>
         <Link href="/become-seller" className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink hover:bg-canvas">

@@ -1,7 +1,7 @@
 import { Lock, User, Wrench } from "lucide-react";
 import { money, usd, type Story } from "@/lib/story/order-story";
 
-/** Where the money is right now: you, escrow, or Bilal. The one thread through the whole order. */
+/** Where the money is right now: you, escrow, or the seller. The one thread through the whole order. */
 export function MoneyTrail({ story }: { story: Story }) {
   const m = money(story.pkg ?? "standard");
   const at = story.phase === "released" ? 2 : story.phase === "held" || story.phase === "delivered" ? 1 : 0;
@@ -9,7 +9,7 @@ export function MoneyTrail({ story }: { story: Story }) {
   const stops = [
     { label: "You", Icon: User },
     { label: "Escrow", Icon: Lock },
-    { label: "Bilal", Icon: Wrench },
+    { label: "Seller", Icon: Wrench },
   ];
   const left = ["16.66%", "50%", "83.33%"][at];
 

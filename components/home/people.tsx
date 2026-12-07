@@ -12,7 +12,7 @@ export function People({ sellers }: { sellers: TopSeller[] }) {
     <section className="paper py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="mb-10 font-heading text-4xl text-ink sm:text-6xl">
-          People, <em className="italic">not listings.</em>
+          Top rated <em className="italic">sellers.</em>
         </h2>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
           {sellers.map((s, i) => (

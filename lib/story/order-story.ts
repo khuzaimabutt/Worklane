@@ -60,7 +60,7 @@ export function receiptLines(s: Story): ReceiptLine[] {
   if (s.phase !== "offered") out.push({ label: "Held in escrow", value: usd(m.held), strong: true });
   if (s.phase === "released") {
     out.push({ label: "Seller commission 20%", value: `-${usd(m.commission)}` });
-    out.push({ label: "Released to Bilal", value: usd(m.sellerGets), strong: true });
+    out.push({ label: "Released to seller", value: usd(m.sellerGets), strong: true });
   }
   return out;
 }
