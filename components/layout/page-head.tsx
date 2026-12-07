@@ -38,7 +38,7 @@ export function PageHead({
               </nav>
             )}
             <h1 className="font-heading text-5xl leading-[0.95] text-ink text-balance sm:text-6xl">{title}</h1>
-            {lead && <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">{lead}</p>}
+            {lead && <div className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">{lead}</div>}
             {children}
           </div>
         </div>

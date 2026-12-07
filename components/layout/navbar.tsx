@@ -59,10 +59,13 @@ export function Navbar() {
       setUnread(total);
     }
 
+    let gone = false;
     (async () => {
       await refreshUnread();
+      if (gone) return;
+      // A unique name: the previous page's channel may still be closing.
       convChannel = sb
-        .channel(`nav-conv-unread-${user.id}`)
+        .channel(`nav-conv-unread-${user.id}-${Math.random().toString(36).slice(2)}`)
         .on(
           "postgres_changes",
           { event: "UPDATE", schema: "public", table: "conversations" },
@@ -72,6 +75,7 @@ export function Navbar() {
     })();
 
     return () => {
+      gone = true;
       if (convChannel) sb.removeChannel(convChannel);
     };
   }, [user]);

@@ -59,6 +59,12 @@ export function OrderActions({
     return (
       <div className="bg-white border border-neutral-200 rounded-xl p-6">
         <h3 className="font-semibold mb-3">In Progress</h3>
+        {order.revision_message && (
+          <div className="mb-4 rounded-lg border border-warning/30 bg-warning/5 p-3">
+            <p className="text-xs text-neutral-500 mb-1">{isBuyer ? "You asked for a revision" : "The buyer asked for a revision"}</p>
+            <p className="whitespace-pre-line text-sm">{order.revision_message}</p>
+          </div>
+        )}
         {order.delivery_due_at && (
           <div className="mb-4">
             <p className="text-sm text-neutral-600">Delivery expected by:</p>
