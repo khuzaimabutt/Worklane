@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { checkSelection } from "@/lib/orders/selection";
 import { calculateOrderPricing } from "@/lib/utils/fee-calculator";
 import { getPlatformSettings } from "@/lib/supabase/settings";
 import { transitionOrder, generateOrderNumber } from "@/lib/utils/order-workflow";
@@ -21,7 +22,10 @@ export async function POST(request: NextRequest) {
   if (!gig || !pkg) return NextResponse.json({ error: "Gig or package not found" }, { status: 404 });
 
   const settings = await getPlatformSettings();
-  const extrasTotal = selected_extras.reduce((s, e) => s + Number(e.price), 0);
+  const { data: gigExtras } = await admin.from("gig_extras").select("id, gig_id, title, price, is_active").eq("gig_id", gig.id);
+  const selection = checkSelection({ gig, pkg, extras: gigExtras ?? [], buyerId: user.id, requested: selected_extras });
+  if (!selection.ok) return NextResponse.json({ error: selection.error }, { status: 400 });
+  const { extrasTotal } = selection;
   const pricing = calculateOrderPricing(Number(pkg.price), extrasTotal, settings);
 
   const orderNumber = await generateOrderNumber();
@@ -35,7 +39,7 @@ export async function POST(request: NextRequest) {
     gig_id: gig.id,
     package_id: pkg.id,
     package_snapshot: pkg as never,
-    selected_extras: selected_extras as never,
+    selected_extras: selection.extras as never,
     gig_base_price: Number(pkg.price),
     extras_price: extrasTotal,
     order_subtotal: pricing.orderSubtotal,

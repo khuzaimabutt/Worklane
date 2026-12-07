@@ -11,11 +11,14 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { amount, message } = await request.json();
-  if (typeof amount !== "number" || amount < 1) return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
+  if (typeof amount !== "number" || amount < 1 || amount > 500) return NextResponse.json({ error: "Tips can be between $1 and $500" }, { status: 400 });
 
   const admin = createAdminClient();
-  const { data: order } = await admin.from("orders").select("buyer_id, seller_id").eq("id", params.id).single();
+  const { data: order } = await admin.from("orders").select("buyer_id, seller_id, status, tip_amount").eq("id", params.id).single();
   if (!order || order.buyer_id !== user.id) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  if (order.status !== "completed") return NextResponse.json({ error: "Tips open once the order is completed" }, { status: 400 });
+  if (Number(order.tip_amount) > 0) return NextResponse.json({ error: "You have already tipped on this order" }, { status: 409 });
 
   const settings = await getPlatformSettings();
   const breakdown = calculateTipBreakdown(amount, settings);
