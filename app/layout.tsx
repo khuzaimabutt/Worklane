@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { fontVariables } from "@/lib/fonts";
 import { Toaster } from "@/components/ui/toaster";
 import { UserProvider } from "@/lib/contexts/user-context";
 import { createClient } from "@/lib/supabase/server";
@@ -35,7 +36,7 @@ export default async function RootLayout({
   const user = await getCurrentUser();
 
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <body className="antialiased min-h-screen flex flex-col bg-canvas text-ink">
         <UserProvider initialUser={user}>
           {children}

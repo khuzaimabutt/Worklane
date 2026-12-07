@@ -62,7 +62,7 @@ export function CategoryCard({
         </div>
 
         <div>
-          <h3 className={`font-heading text-white ${featured ? "text-3xl sm:text-4xl" : "text-lg sm:text-2xl"} leading-tight mb-2`}>
+          <h3 className={`font-heading text-white ${featured ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"} leading-tight mb-2`}>
             {cat.name}
           </h3>
           <p className="text-sm text-white/80 flex items-center gap-2 flex-wrap">

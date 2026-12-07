@@ -9,9 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"Inter Tight"', '"Inter"', "system-ui", "sans-serif"],
-        sans: ['"Inter"', "system-ui", "sans-serif"],
-        display: ['"Inter Tight"', '"Inter"', "system-ui", "sans-serif"],
+        heading: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        hand: ["var(--font-hand)", "cursive"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         brand: {

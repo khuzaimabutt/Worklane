@@ -28,6 +28,9 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-3 flex-wrap text-xs text-ink-subtle">
           <p>© {new Date().getFullYear()} Worklane. Portfolio demonstration with test payments only.</p>
+          <svg viewBox="0 0 120 28" className="doodle h-7 w-28 text-brand-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path pathLength={1} d="M4 18 C 18 2, 26 2, 28 14 S 44 30, 54 12 S 72 4, 76 18 S 96 24, 102 10 l 12 6 m -12 -6 l 3 13" />
+          </svg>
           <Link href="/" className="text-base font-semibold text-brand-primary tracking-tight">
             Worklane
           </Link>
