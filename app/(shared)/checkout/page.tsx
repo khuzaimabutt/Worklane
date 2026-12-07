@@ -153,10 +153,9 @@ function CheckoutInner() {
               <div className="bg-info/5 border border-info/20 rounded-xl p-4 flex items-start gap-3">
                 <Info className="w-5 h-5 text-info shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-semibold text-ink mb-0.5">Demo mode: no real charge</p>
+                  <p className="font-semibold text-ink mb-0.5">Demo payment, nothing is charged</p>
                   <p className="text-ink-muted leading-relaxed">
-                    Stripe isn&apos;t configured in this environment. Fill in any card details to
-                    simulate placing the order.
+                    Press &quot;Fill a test card&quot;, then pay. No card details are stored.
                   </p>
                 </div>
               </div>
@@ -305,6 +304,13 @@ function DemoCardForm({
   return (
     <>
       <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => { setName("Demo Buyer"); setCard("4242424242424242"); setExp("12/30"); setCvc("123"); }}
+          className="text-sm font-semibold text-brand-primary underline underline-offset-4"
+        >
+          Fill a test card
+        </button>
         <Field label="Cardholder name" error={touched ? errors.name : ""}>
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="As shown on card" autoComplete="cc-name" />
         </Field>
