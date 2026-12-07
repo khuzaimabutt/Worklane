@@ -27,9 +27,13 @@ const Window = ({ title, children }: { title: string; children: React.ReactNode 
 
 function Brief() {
   return (
-    <div className="relative w-full max-w-md">
-      <Image src="/home/sana.webp" alt="Sana, a baker, at her counter" width={700} height={489} sizes="(min-width: 1024px) 420px, 90vw" className="relative z-10 h-auto w-full drop-shadow-xl" />
-      <div className="relative z-20 -mt-6 ml-auto w-56 rotate-3 bg-[#FFF3A8] p-4 shadow-card-hover">
+    <div className="relative w-full max-w-sm">
+      <div className="relative -rotate-2 bg-white p-3 pb-12 shadow-card-hover">
+        <span className="tape -top-3 left-8 -rotate-6" aria-hidden />
+        <Image src="/home/sana-print.webp" alt="Sana, a baker, at her counter" width={640} height={736} sizes="(min-width: 1024px) 380px, 90vw" loading="eager" className="aspect-[4/4.1] w-full object-cover object-top" />
+        <p className="absolute bottom-3 left-4 font-hand text-2xl leading-none text-ink">Sana&apos;s Bakery</p>
+      </div>
+      <div className="relative z-20 -mt-16 ml-auto mr-[-1rem] w-48 rotate-3 bg-[#FFF3A8] p-4 shadow-card-hover">
         <span className="tape -top-3 left-6 -rotate-6" aria-hidden />
         <p className="font-hand text-2xl leading-6 text-ink">
           5 pages,
@@ -38,7 +42,7 @@ function Brief() {
           an order form
         </p>
       </div>
-      <Note className="absolute -top-2 right-0 z-20 rotate-6">before Eid!</Note>
+      <Note className="absolute -top-8 right-0 z-20 rotate-6">before Eid!</Note>
     </div>
   );
 }
@@ -206,8 +210,22 @@ function Handover({ story, dispatch }: Omit<Props, "step">) {
     <div className="flex w-full max-w-md flex-col items-center">
       <div className="relative">
         <motion.div animate={released && !reduced ? { y: [0, -22, 0, -10, 0] } : { y: 0 }} transition={{ duration: 0.9 }}>
-          <Image src="/home/bilal.webp" alt="Bilal, a web designer, holding his laptop" width={421} height={900} sizes="220px" className="h-[19rem] w-auto drop-shadow-xl lg:h-[22rem]" />
+          <Image src="/home/bilal.webp" alt="Bilal, a web designer, holding his laptop" width={421} height={900} sizes="220px" loading="eager" className="h-[19rem] w-auto drop-shadow-xl lg:h-[22rem]" />
         </motion.div>
+        {released &&
+          !reduced &&
+          Array.from({ length: 14 }, (_, i) => (
+            <motion.span
+              key={i}
+              aria-hidden
+              initial={{ x: (i - 7) * 34, y: 380, opacity: 0, rotate: 0 }}
+              animate={{ x: ((i % 5) - 2) * 14, y: 150, opacity: [0, 1, 1, 0], rotate: 360 }}
+              transition={{ duration: 1.1, delay: i * 0.06, ease: "easeIn" }}
+              className="absolute left-1/2 top-0 z-20 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#B7860B] bg-[#F4C542] font-mono text-sm font-bold text-ink"
+            >
+              $
+            </motion.span>
+          ))}
         {released && (
           <motion.div
             initial={reduced ? false : { scale: 2.4, opacity: 0, rotate: -30 }}

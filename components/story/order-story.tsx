@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { initialStory, reduce, type Action, type Phase } from "@/lib/story/order-story";
+import { MoneyTrail } from "./money-trail";
 import { Receipt } from "./receipt";
 import { Stage, type StepNo } from "./stage";
 
@@ -65,7 +66,7 @@ export function OrderStory() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] lg:gap-10 lg:motion-reduce:block">
-        <div>
+        <div className="lg:motion-safe:pb-[14vh]">
           {STEPS.map((s, i) => (
             <article
               key={s.n}
@@ -92,14 +93,18 @@ export function OrderStory() {
               {/* Phones and reduced motion: the stage sits under its own step */}
               <div className="mt-8 flex flex-col items-center gap-8 lg:motion-safe:hidden">
                 <Stage step={s.n} story={story} dispatch={restart} />
-                {(s.n === 2 || s.n === 3 || s.n === 5) && <Receipt story={story} live={active === s.n} />}
+                {s.n === 5 && <Receipt story={story} live={active === s.n} />}
               </div>
             </article>
           ))}
         </div>
 
         <div className="hidden lg:motion-safe:block">
-          <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center justify-between gap-6">
+          <div className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col py-4">
+            <div className="mx-auto w-full max-w-md shrink-0">
+              <MoneyTrail story={story} />
+            </div>
+            <div className="story-fit flex min-h-0 flex-1 items-center justify-between gap-6">
             <div className="relative flex min-w-0 flex-1 items-center justify-center self-stretch">
               <div
                 aria-hidden
@@ -117,7 +122,15 @@ export function OrderStory() {
             <div className="w-[17rem] shrink-0">
               <Receipt story={story} />
             </div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Phones and reduced motion: the money trail stays at the bottom while you are in the story */}
+      <div className="sticky bottom-0 z-30 border-t border-line-strong bg-canvas/95 px-4 pb-2 pt-2 backdrop-blur lg:motion-safe:hidden">
+        <div className="mx-auto max-w-md">
+          <MoneyTrail story={story} />
         </div>
       </div>
     </section>
