@@ -27,12 +27,21 @@ export function CustomOfferCard({ offerId, mine }: { offerId: string; mine: bool
 
   if (!offer) return null;
 
+  async function decline() {
+    setLoading(true);
+    const res = await fetch(`/api/custom-offers/${offerId}/decline`, { method: "POST" });
+    setLoading(false);
+    if (!res.ok) return void toast.error("Couldn't decline the offer");
+    setOffer((o) => (o ? { ...o, status: "declined" } : o));
+  }
+
   async function accept() {
     setLoading(true);
     const res = await fetch(`/api/custom-offers/${offerId}/accept`, { method: "POST" });
     setLoading(false);
     if (res.ok) {
-      toast.success("Offer accepted! Order created.");
+      toast.success("Offer accepted");
+      setOffer((o) => (o ? { ...o, status: "accepted" } : o));
     } else toast.error("Failed to accept");
   }
 
@@ -55,7 +64,7 @@ export function CustomOfferCard({ offerId, mine }: { offerId: string; mine: bool
         {offer.status === "pending" && !mine && (
           <div className="flex gap-2">
             <Button onClick={accept} disabled={loading} variant="cta">Accept Offer</Button>
-            <Button variant="secondary">Decline</Button>
+            <Button onClick={decline} disabled={loading} variant="secondary">Decline</Button>
           </div>
         )}
         {offer.status !== "pending" && (

@@ -1,3 +1,4 @@
+import { WithdrawButton } from "@/components/seller/withdraw-button";
 import { redirect } from "next/navigation";
 import { Wallet, Clock, Coins, XCircle, Landmark } from "lucide-react";
 import { PageHead } from "@/components/layout/page-head";
@@ -59,12 +60,7 @@ export default async function SellerEarningsPage() {
               <h2 className="font-heading text-lg text-ink">Withdraw funds</h2>
               <p className="text-sm text-ink-subtle mt-1">Payouts are simulated in this demo. No real money is sent.</p>
             </div>
-            <button
-              disabled={!bankConnected || profile.balance_available <= 0}
-              className="inline-flex h-10 px-4 items-center rounded-md bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Request withdrawal
-            </button>
+            <WithdrawButton available={Number(profile.balance_available)} bankConnected={Boolean(bankConnected)} />
           </div>
           <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-canvas-subtle border border-line">
             <div className="w-9 h-9 rounded-md bg-brand-primary-50 text-brand-primary-dark flex items-center justify-center shrink-0">

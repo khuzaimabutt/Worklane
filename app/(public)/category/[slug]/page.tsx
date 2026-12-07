@@ -5,7 +5,7 @@ import { PageHead } from "@/components/layout/page-head";
 import { Slip } from "@/components/layout/slip";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { GigCard, GigCardSkeleton, type GigCardData } from "@/components/gig/gig-card";
+import { GigCard, type GigCardData } from "@/components/gig/gig-card";
 import { groupPackages, lowestPrice, PACKAGE_COLUMNS } from "@/lib/utils/gig-packages";
 import { SampleNotice } from "@/components/offline/sample-notice";
 import { withPublicData, type PublicClient } from "@/lib/offline/public-data";
@@ -134,12 +134,19 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <p className="text-sm text-ink-subtle mb-5">
-            {gigs.length} {gigs.length === 1 ? "service" : "services"} available
-          </p>
+          {gigs.length > 0 && (
+            <p className="text-sm text-ink-subtle mb-5">
+              {gigs.length} {gigs.length === 1 ? "service" : "services"} available
+            </p>
+          )}
           {!gigRows || gigRows.length === 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-              {Array.from({ length: 8 }).map((_, i) => <GigCardSkeleton key={i} />)}
+            <div className="relative mx-auto max-w-md -rotate-1 bg-white p-8 text-center shadow-card-hover">
+              <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-3" aria-hidden />
+              <p className="font-heading text-3xl text-ink">No services here yet.</p>
+              <p className="mt-2 text-sm text-ink-muted">This category is open for the first seller.</p>
+              <Link href="/search" className="mt-5 inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white">
+                Browse all services
+              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">

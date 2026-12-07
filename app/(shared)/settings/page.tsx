@@ -1,7 +1,8 @@
 "use client";
 
+import { ExportButton } from "@/components/settings/export-button";
 import { useEffect, useState } from "react";
-import { Loader2, AtSign, AlertTriangle, Mail } from "lucide-react";
+import { Loader2, AtSign, Mail } from "lucide-react";
 import Link from "next/link";
 import { PageHead } from "@/components/layout/page-head";
 import { Navbar } from "@/components/layout/navbar";
@@ -129,6 +130,7 @@ export default function SettingsPage() {
           </TabsContent>
 
           <TabsContent value="notifications">
+            <p className="mb-3 text-sm text-ink-muted">These switches are a preview and are not saved in this demo.</p>
             <Section title="Notifications" description="What we email you about. Most users keep all on.">
               <div className="divide-y divide-line">
                 {[
@@ -156,6 +158,7 @@ export default function SettingsPage() {
 
           {user.is_seller && (
             <TabsContent value="seller">
+            <p className="mb-3 text-sm text-ink-muted">These switches are a preview and are not saved in this demo.</p>
               <Section title="Seller preferences" description="Control whether buyers can place new orders.">
                 <div className="divide-y divide-line">
                   <Toggle
@@ -174,24 +177,12 @@ export default function SettingsPage() {
 
           <TabsContent value="account">
             <Section title="Export" description="Download a copy of your account data.">
-              <button className="inline-flex h-10 px-4 items-center rounded-md border border-line-strong text-sm font-medium text-ink hover:bg-canvas-subtle transition-colors">
-                Export my data
-              </button>
+              <ExportButton />
             </Section>
-            <Section
-              title="Danger zone"
-              description="Permanently delete your account and all associated data."
-              tone="danger"
-            >
-              <div className="flex items-start gap-3 text-sm bg-error/5 border border-error/20 rounded-lg p-3 mb-4">
-                <AlertTriangle className="w-4 h-4 text-error shrink-0 mt-0.5" />
-                <p className="text-ink-muted leading-relaxed">
-                  Deletion is irreversible. Active orders must be completed or cancelled first.
-                </p>
-              </div>
-              <button className="inline-flex h-10 px-4 items-center rounded-md bg-error text-white text-sm font-semibold hover:bg-red-700 transition-colors">
-                Delete account
-              </button>
+            <Section title="Delete account" description="Removes your account and its data.">
+              <p className="text-sm leading-relaxed text-ink-muted">
+                Deletion is switched off in this demo, so the shared accounts stay available to everyone.
+              </p>
             </Section>
           </TabsContent>
         </Tabs>
