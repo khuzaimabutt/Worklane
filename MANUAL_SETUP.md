@@ -66,7 +66,7 @@ STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-ADMIN_EMAILS=admin@worklane.test
+ADMIN_EMAILS=youremail@example.com
 CRON_SECRET=any-long-random-string-here
 ```
 
@@ -81,7 +81,7 @@ npm run seed
 ```
 
 This creates:
-- `admin@worklane.test` — full admin access
+- `admin@worklane.test`: seeded, but a `@worklane.test` address never opens the admin pages
 - 5 demo sellers with realistic profiles
 - 1 buyer (`buyer@worklane.test`)
 - 10 gigs across categories
@@ -106,7 +106,7 @@ Open [http://localhost:3000](http://localhost:3000)
 3. Use Stripe test card `4242 4242 4242 4242`, any future expiry, any CVC
 4. Sign in as `ahmad@worklane.test` (seller) → see the order in seller dashboard → deliver it
 5. Switch back to buyer → accept delivery → leave review + tip
-6. Sign in as `admin@worklane.test` → check `/admin/emails` to see all the system emails
+6. Sign in with the account listed in `ADMIN_EMAILS` and check `/admin/emails` to see all the system emails
 
 ---
 
@@ -129,7 +129,7 @@ Open [http://localhost:3000](http://localhost:3000)
    - `STRIPE_SECRET_KEY` (placeholder OK)
    - `STRIPE_WEBHOOK_SECRET` (placeholder OK)
    - `NEXT_PUBLIC_APP_URL` — set to your Vercel URL (you'll update after first deploy)
-   - `ADMIN_EMAILS` — `admin@worklane.test`
+   - `ADMIN_EMAILS`: your own address, registered on the site first
    - `CRON_SECRET` — generate a long random string (any value)
 
 5. Click **Deploy** — build takes ~3 minutes
@@ -186,7 +186,7 @@ Run `supabase/schema.sql` first in the Supabase SQL Editor.
 - If the auth user exists but `public.users` row doesn't, the trigger didn't fire. Re-run `supabase/schema.sql`.
 
 **Admin pages return 404**
-Check `select is_admin from users where email = 'admin@worklane.test'`. Should be `true`. If not: `UPDATE users SET is_admin = true WHERE email = 'admin@worklane.test';`
+The email must be listed in `ADMIN_EMAILS`, must not end in `@worklane.test`, and its `users.is_admin` must be `true`.
 
 **TypeScript errors after editing**
 Run `npm run build` — they'll show. The schema's TypeScript types are hand-written in `types/database.types.ts`; if you add fields to a table in Supabase, update them here too (or run `npx supabase gen types typescript --linked > types/database.types.ts` after linking the project).

@@ -56,9 +56,11 @@ npm run dev
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@worklane.test` | `Test1234!` |
 | Seller | `ahmad@worklane.test` | `Test1234!` |
 | Buyer | `buyer@worklane.test` | `Test1234!` |
+
+Admin pages open only for an account whose email is listed in `ADMIN_EMAILS` (never a `@worklane.test` one).
+Create that account before listing it.
 
 Test card: `4242 4242 4242 4242`, any future expiry, any CVC.
 
